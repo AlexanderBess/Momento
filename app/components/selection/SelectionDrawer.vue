@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ArrowRight, X } from '@lucide/vue'
-import { services } from '~/config/services'
+import { publicServices } from '~/config/services'
 import { positionsLabel } from '~/lib/selection'
 
 /**
@@ -83,7 +83,7 @@ const onCheckout = computed(() => route.path === CHECKOUT_PATH)
             Подборка пока пуста. Выберите услуги — всё, что вы добавите, соберётся здесь в одну заявку.
           </p>
           <ul class="mt-6 grid gap-2">
-            <li v-for="service in services" :key="service.slug">
+            <li v-for="service in publicServices" :key="service.slug">
               <NuxtLink
                 :to="service.href"
                 class="group flex min-h-14 items-center justify-between gap-3 rounded-card border border-border bg-surface px-5 py-3 transition-colors hover:border-text/40"

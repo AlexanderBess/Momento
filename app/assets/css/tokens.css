@@ -1,41 +1,44 @@
-/*
- * Design tokens — single source of truth.
- * Everything inside @theme becomes both a CSS variable on :root
- * and a Tailwind utility (bg-surface, text-muted, rounded-card, ease-enter…).
- */
+/* Tailwind utilities and CSS variables share the same MOMENTO tokens. */
+@theme static {
+  --color-*: initial;
 
-@theme {
-  /* ---------- Colour ---------- */
-  --color-*: initial; /* drop Tailwind's default palette: only brand colours are allowed */
-
-  --color-bg: #f7f6f1; /* warm off-white, never a cold white */
-  --color-surface: #ffffff;
-  --color-surface-muted: #ece7df; /* placeholders, quiet fills */
-  --color-text: #30302d; /* soft graphite, never pure black */
-  /*
-   * The brief's muted colour #81766D has 3.9:1 contrast on --color-bg,
-   * below WCAG AA (4.5:1) for small text. --color-muted is a darker shade of
-   * the same hue (5.2:1). The original value is kept as --color-muted-soft
-   * for icons and non-text decoration only (3:1 is enough there) — never for text,
-   * not even large: it is 3.9:1 on --color-bg and 4.4:1 on white.
-   */
-  --color-muted: #6e645b;
+  --color-bg: #f6f3ed;
+  --color-surface: #fcfaf7;
+  --color-surface-muted: #ece7df;
+  --color-text: #292725;
+  --color-text-secondary: #625d57;
+  --color-muted: #746e67;
   --color-muted-soft: #81766d;
-  --color-border: #dcd5cb;
+  --color-border: #ddd7cf;
 
-  --color-accent: #7564a8;
-  --color-accent-hover: #64559a;
-  --color-accent-soft: #ebe7f4;
+  --color-accent: #72549a;
+  --color-accent-hover: #604383;
+  --color-accent-active: #50366f;
+  --color-accent-soft: #eee7f3;
 
-  --color-success: #287a50;
-  --color-warning: #b7791f;
-  --color-error: #b94747;
+  --color-booth: #303e50;
+  --color-booth-soft: #e9edf2;
+  --color-booth-deep: #202b39;
+  --color-photography: #ad795f;
+  --color-photography-soft: #f3e8df;
+  --color-photography-deep: #80543f;
+  --color-photobooks: #62654d;
+  --color-photobooks-soft: #ecede5;
+  --color-photobooks-deep: #424633;
+  --color-events: #783f4b;
+  --color-events-soft: #f3e7ea;
+  --color-events-deep: #542b35;
 
-  /*
-   * Service palette slots. Neutral by default; a [data-service] ancestor re-points them (see below).
-   * bg — large tinted section fills; surface — tinted cards / highlighted blocks;
-   * accent — decorative tone (lines, icons, numerals); text — dark text / dark panels.
-   */
+  --color-success: #38704d;
+  --color-success-soft: #e9f2eb;
+  /* Adjusted from #a06b22 to meet 4.5:1 on the warning surface. */
+  --color-warning: #95621f;
+  --color-warning-soft: #f8efdd;
+  --color-error: #ad4141;
+  --color-error-soft: #f8e8e8;
+  --color-info: #42678b;
+  --color-info-soft: #e9eff5;
+
   --color-service-bg: var(--color-bg);
   --color-service-surface: var(--color-surface-muted);
   --color-service-accent: var(--color-muted-soft);
@@ -45,39 +48,34 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* ---------- Typography ---------- */
   --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Noto Serif Display', Georgia, 'Times New Roman', serif;
 
-  /* Editorial scale: fluid between 320px and 1280px viewports */
-  --text-display: clamp(2.75rem, 1.9rem + 4.25vw, 5.25rem);
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.015em;
+  --text-display: clamp(2.375rem, 1.7rem + 3.5vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.025em;
 
-  --text-h2: clamp(2.125rem, 1.6rem + 2.6vw, 3.625rem);
-  --text-h2--line-height: 1.05;
-  --text-h2--letter-spacing: -0.01em;
+  --text-h2: clamp(2rem, 1.5rem + 2.15vw, 3.5rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.02em;
 
-  --text-h3: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --text-h3: clamp(1.5rem, 1.35rem + 0.8vw, 2rem);
   --text-h3--line-height: 1.15;
 
-  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-  --text-lead--line-height: 1.55;
+  --text-lead: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.6;
 
   --text-eyebrow: 0.75rem;
   --text-eyebrow--line-height: 1.3;
-  --text-eyebrow--letter-spacing: 0.18em;
+  --text-eyebrow--letter-spacing: 0.14em;
 
-  /* ---------- Layout ---------- */
-  /* Spacing base stays Tailwind's 0.25rem = 4px step (p-1 = 4px, p-4 = 16px). */
-  --container-content: 75rem; /* 1200px → max-w-content */
+  --container-content: 90rem;
+  --radius-xs: 0.25rem;
+  --radius-button: 0.5rem;
+  --radius-input: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-modal: 1.25rem;
 
-  --radius-button: 0.75rem; /* 12px */
-  --radius-input: 0.75rem; /* 12px */
-  --radius-card: 1rem; /* 16px */
-  --radius-modal: 1.25rem; /* 20px */
-
-  /* ---------- Motion ---------- */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -88,103 +86,64 @@
 }
 
 :root {
-  --motion-fast: 150ms;
-  --motion-normal: 250ms;
+  --motion-fast: 180ms;
+  --motion-normal: 220ms;
   --motion-slow: 500ms;
 
-  --gutter: 1.25rem; /* 20px mobile */
-  --header-height: 4rem; /* 64px */
+  --gutter: 1.25rem;
+  --header-height: 4rem;
 
-  /* Elevation — used sparingly */
   --shadow-soft: 0 1px 2px rgb(41 39 36 / 0.04), 0 8px 24px -12px rgb(41 39 36 / 0.12);
   --shadow-raised: 0 2px 4px rgb(41 39 36 / 0.05), 0 18px 40px -20px rgb(41 39 36 / 0.22);
 
-  /* Dark-tone photo placeholders (PhotoFrame tone="dark"), until real photos arrive. */
   --placeholder-dark: #3a3241;
   --placeholder-dark-from: #3d3445;
   --placeholder-dark-via: #2f2936;
 }
 
-/*
- * Service themes — a page-level mood on top of the same design system.
- * The layout sets data-service on <main> from the route's `service` meta (definePageMeta), so only
- * the page gets the palette — header, footer, cart and toasts keep the shared MOMENTO look.
- * Each theme sets:
- *
- *   --color-service-bg / -surface / -accent / -text   the brief's palette, 1:1
- *                                                     (utilities: bg-service-bg, text-service-accent…);
- *   --color-accent / -hover / -soft                   buttons, links, chips, focus rings.
- *
- * The brief's accent colours are 3.2–4.4:1 against white button text and 2.7–3.6:1 on their own
- * background — below WCAG AA for small text. So they stay decorative (--color-service-accent) and
- * --color-accent is a darker shade of the same hue: ≥ 4.6:1 with white text and ≥ 4.5:1 on the
- * service backgrounds.
- *
- * Ratio: tint only a few large sections (hero, final CTA, one highlight block) — about 15–25 % of a
- * page; everything else stays on the neutral brand background / white surfaces.
- */
+/* Service palettes tint content areas. Interactive accents use the shared brand purple. */
 [data-service='photozones'] {
-  /* Sage Green — nature, florals, harmony. */
   --color-service-bg: #e8e9df;
   --color-service-surface: #d3d7c5;
   --color-service-accent: #747b62;
   --color-service-text: #303329;
-
-  --color-accent: #5b624b;
-  --color-accent-hover: #4b513d;
-  --color-accent-soft: #e8e9df;
 }
 
 [data-service='photography'] {
-  /* Dusty Rose — people, emotions, closeness. */
-  --color-service-bg: #f0e6e0;
-  --color-service-surface: #e8d9d0;
-  --color-service-accent: #a77e70;
-  --color-service-text: #493c38;
-
-  --color-accent: #75584e;
-  --color-accent-hover: #614941;
-  --color-accent-soft: #f0e6e0;
+  --color-service-bg: var(--color-photography-soft);
+  --color-service-surface: var(--color-photography-soft);
+  --color-service-accent: var(--color-photography);
+  --color-service-text: var(--color-photography-deep);
 }
 
 [data-service='photobooks'] {
-  /* Dusty Blue — family archive, printed stories. */
-  --color-service-bg: #e8eef0;
-  --color-service-surface: #d5dfe5;
-  --color-service-accent: #718b9b;
-  --color-service-text: #34434b;
-
-  --color-accent: #516470;
-  --color-accent-hover: #44535d;
-  --color-accent-soft: #e8eef0;
+  --color-service-bg: var(--color-photobooks-soft);
+  --color-service-surface: var(--color-photobooks-soft);
+  --color-service-accent: var(--color-photobooks);
+  --color-service-text: var(--color-photobooks-deep);
 }
 
 [data-service='photobooth'] {
-  /* Warm Sand — creativity and experiments, without neon "AI" clichés. */
-  --color-service-bg: #f2ebdd;
-  --color-service-surface: #e8d9b9;
-  --color-service-accent: #a88b58;
-  --color-service-text: #494033;
+  --color-service-bg: var(--color-booth-soft);
+  --color-service-surface: var(--color-booth-soft);
+  --color-service-accent: var(--color-booth);
+  --color-service-text: var(--color-booth-deep);
 
-  --color-accent: #6f5c3a;
-  --color-accent-hover: #5b4b30;
-  --color-accent-soft: #f2ebdd;
-
-  --placeholder-dark: #3e372d;
-  --placeholder-dark-from: #443c31;
-  --placeholder-dark-via: #312b23;
+  --placeholder-dark: var(--color-booth-deep);
+  --placeholder-dark-from: var(--color-booth);
+  --placeholder-dark-via: var(--color-booth-deep);
 }
 
 @media (min-width: 768px) {
   :root {
-    --gutter: 2.5rem; /* 40px */
-    --header-height: 4.5rem; /* 72px */
+    --gutter: 2rem;
+    --header-height: 4.5rem;
   }
 }
 
 @media (min-width: 1280px) {
   :root {
-    --gutter: 4rem; /* 64px */
+    --gutter: 4rem;
   }
 }
 

@@ -1,8 +1,8 @@
 import type { NavGroup, NavItem, NavLink } from '~/types/navigation'
-import { services } from './services'
+import { publicServices } from './services'
 
 /** Service pages for the header dropdown — same routes and copy as the services catalogue. */
-export const servicesNavigation: NavLink[] = services.map(({ title, summary, href }) => ({
+export const servicesNavigation: NavLink[] = publicServices.map(({ title, summary, href }) => ({
   label: title,
   to: href,
   description: summary,
@@ -17,7 +17,7 @@ export const mainNavigation: NavItem[] = [
 ]
 
 /** Opens the shared request form; with an empty selection it suggests the services first. */
-export const primaryCta: NavLink = { label: 'К заявке', to: '/checkout' }
+export const primaryCta: NavLink = { label: 'Создать заявку', to: '/checkout' }
 
 /** The header indicator opens the selection drawer; `to` is the full request form. */
 export const cartLink: NavLink = { label: 'Моя подборка', to: '/checkout' }
@@ -25,7 +25,7 @@ export const cartLink: NavLink = { label: 'Моя подборка', to: '/check
 export const footerNavigation: NavGroup[] = [
   {
     title: 'Услуги',
-    links: services.map(({ title, href }) => ({ label: title, to: href })),
+    links: servicesNavigation,
   },
   {
     title: 'Компания',

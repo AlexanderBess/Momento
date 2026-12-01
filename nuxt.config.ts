@@ -6,7 +6,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
   devtools: { enabled: true },
 
-  modules: ['@nuxt/fonts', '@nuxt/image', '@nuxt/eslint'],
+  modules: ['@nuxt/image', '@nuxt/eslint'],
 
   css: ['~/assets/css/main.css'],
 
@@ -41,7 +41,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'ru' },
       meta: [
         { name: 'description', content: brand.description },
-        { name: 'theme-color', content: '#F7F6F1' },
+        { name: 'theme-color', content: '#F6F3ED' },
         { name: 'format-detection', content: 'telephone=no' },
       ],
       link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
@@ -50,25 +50,6 @@ export default defineNuxtConfig({
 
   vite: {
     plugins: [tailwindcss()],
-  },
-
-  fonts: {
-    defaults: {
-      subsets: ['cyrillic', 'latin'],
-    },
-    families: [
-      // Interface font: forms, prices, navigation, body copy.
-      { name: 'Manrope', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal'], preload: true },
-      // Editorial headings only.
-      {
-        name: 'Cormorant Garamond',
-        provider: 'google',
-        weights: [500, 600],
-        styles: ['normal', 'italic'],
-        // Both faces of the hero heading («Сохраняем» upright + «главное» italic) — it is the LCP element.
-        preload: { weights: [500], styles: ['normal', 'italic'], subsets: ['cyrillic'] },
-      },
-    ],
   },
 
   image: {

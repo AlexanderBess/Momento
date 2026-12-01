@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './fonts.css';
 @import './tokens.css';
 @import './animations.css';
 @import './transitions.css';
@@ -46,7 +47,7 @@
 
   /* One consistent, clearly visible focus ring for keyboard users. */
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-focus, var(--color-accent));
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -61,7 +62,7 @@
 
 /* ---------- Utilities ---------- */
 
-/* Page container: max 1200px content + 20 / 40 / 64px side gutters. */
+/* Page container: max 1440px content + 20 / 32 / 64px side gutters. */
 @utility container-page {
   width: 100%;
   max-width: calc(var(--container-content) + var(--gutter) * 2);

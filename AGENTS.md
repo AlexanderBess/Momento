@@ -2,6 +2,8 @@
 
 MOMENTO is a Russian-language event-services site for Novosibirsk and Berdsk. Consult [MVP scope](docs/MVP_SCOPE.md), [project status](docs/PROJECT_STATUS.md) and the [backlog](docs/BACKLOG.md) selectively when relevant to the task, product scope, business requirements, or release planning. For localized UI changes, inspect only relevant components, styles, and design references. The 22 November deep audit and older architectural notes are historical. Verify current behavior in source.
 
+Follow the [MOMENTO design system](docs/MOMENTO_DESIGN_SYSTEM.md) for UI changes and the [asset architecture](docs/ASSET_ARCHITECTURE.md) for imagery and asset paths.
+
 ## Architecture and data
 
 - Extend the existing Nuxt application. Pages and components live in `app/`, shared inquiry types in `shared/lead.ts` and delivery in `server/api/leads.post.ts`. Route all commercial inquiries through the shared cart, checkout and private Nitro handler.

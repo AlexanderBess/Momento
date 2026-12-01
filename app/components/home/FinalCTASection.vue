@@ -1,28 +1,22 @@
 <script setup lang="ts">
-import { ArrowRight } from '@lucide/vue'
+import { MapPin } from '@lucide/vue'
+import { brand } from '~/config/brand'
 import { primaryCta } from '~/config/navigation'
 </script>
 
 <template>
-  <section class="section-y clip-x" aria-labelledby="cta-title">
-    <div class="container-page">
-      <div v-reveal class="relative isolate flex flex-col items-center px-2 py-6 text-center md:py-10">
-        <div
-          class="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[30rem] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(117_100_168/0.14),transparent)] md:size-[44rem]"
-          aria-hidden="true"
-        />
-        <p class="eyebrow">Ваше событие</p>
-        <h2 id="cta-title" class="mt-5 max-w-3xl font-display text-h2">
-          Готовы создать незабываемые воспоминания?
-        </h2>
-        <p class="mt-5 max-w-lg text-lead text-muted">
-          Выберите услуги и соберите их в одну заявку. Детали обсудим с вами после отправки.
-        </p>
-        <BaseButton :to="primaryCta.to" size="lg" class="mt-9">
-          {{ primaryCta.label }}
-          <template #icon><ArrowRight class="size-4" :stroke-width="2" /></template>
-        </BaseButton>
-      </div>
+  <section class="container-page" aria-labelledby="cta-title">
+    <div class="home-inquiry">
+      <svg class="size-8 text-accent" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M24 0 28 15 40 8 33 20 48 24 33 28 40 40 28 33 24 48 20 33 8 40 15 28 0 24 15 20 8 8 20 15Z" />
+      </svg>
+      <h2 id="cta-title" class="font-display text-h2">У каждого момента <em class="text-accent">своя история</em></h2>
+      <p class="text-lead text-text-secondary">Давайте создадим вашу вместе</p>
+      <BaseButton :to="primaryCta.to">{{ primaryCta.label }}</BaseButton>
+      <p class="flex items-center gap-2 text-sm text-text-secondary">
+        <MapPin class="size-4 text-accent" :stroke-width="1.75" aria-hidden="true" />
+        {{ brand.region }}
+      </p>
     </div>
   </section>
 </template>

@@ -41,17 +41,17 @@ watch(
         : 'border-transparent bg-bg/0'
     "
   >
-    <div class="container-page flex h-(--header-height) items-center gap-6">
-      <AppLogo />
+    <div class="container-page flex h-(--header-height) items-center gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-8">
+      <AppLogo class="justify-self-start" />
 
-      <nav aria-label="Основная навигация" class="ml-auto hidden lg:block">
-        <ul class="flex items-center gap-1">
+      <nav aria-label="Основная навигация" class="hidden lg:block">
+        <ul class="flex items-center gap-3">
           <li v-for="item in mainNavigation" :key="item.to">
             <NavDropdown v-if="item.children?.length" :item="item" />
             <NuxtLink
               v-else
               :to="item.to"
-              class="relative rounded-button px-3.5 py-2 text-sm font-medium text-text/80 transition-colors duration-(--motion-fast) hover:text-text aria-[current=page]:text-text"
+              class="inline-flex min-h-11 items-center rounded-button px-3.5 text-sm font-semibold text-text-secondary transition-colors duration-(--motion-fast) hover:text-accent aria-[current=page]:text-accent"
             >
               {{ item.label }}
             </NuxtLink>
@@ -59,7 +59,7 @@ watch(
         </ul>
       </nav>
 
-      <div class="ml-auto flex items-center gap-1 lg:ml-0 lg:gap-3">
+      <div class="ml-auto flex items-center gap-1 lg:gap-3">
         <button
           type="button"
           :aria-label="cartLabel"
@@ -74,14 +74,13 @@ watch(
               <span
                 v-if="cartCount"
                 :key="cartCount"
-                class="absolute -top-1.5 -right-2 inline-flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full bg-text px-1 text-[0.6875rem] leading-none font-bold text-bg tabular-nums"
+                class="absolute -top-1.5 -right-2 inline-flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full bg-accent px-1 text-[0.6875rem] leading-none font-bold text-white tabular-nums"
                 aria-hidden="true"
               >
                 {{ cartCount }}
               </span>
             </Transition>
           </span>
-          <span class="hidden text-sm font-medium lg:inline" aria-hidden="true">{{ cartLink.label }}</span>
         </button>
 
         <!-- Wrapper owns visibility: a display utility on BaseButton itself would compete with its inline-flex. -->
@@ -96,7 +95,7 @@ watch(
           :aria-expanded="menuOpen"
           aria-controls="mobile-navigation"
           aria-label="Открыть меню"
-          @click="menuOpen = !drawerOpen"
+          @click="menuOpen = !menuOpen && !drawerOpen"
         >
           <Menu class="size-6" :stroke-width="1.5" aria-hidden="true" />
         </button>

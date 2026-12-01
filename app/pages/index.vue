@@ -12,11 +12,14 @@ useSeoMeta({
 </script>
 
 <template>
-  <div>
+  <div class="home-page">
     <HomeHeroSection />
     <ServicesSection />
     <AIPhotoBoothSection />
-    <BenefitsSection />
+    <ApproachSection />
+    <GraduationSection />
     <FinalCTASection />
   </div>
 </template>
+
+<style src="~/assets/css/home.css"></style>

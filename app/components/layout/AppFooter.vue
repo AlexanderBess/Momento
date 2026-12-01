@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { MapPin } from '@lucide/vue'
 import { brand } from '~/config/brand'
 import { footerNavigation, legalLinks } from '~/config/navigation'
 
@@ -14,11 +15,14 @@ const legalLine = [legal.companyName, legal.inn && `ИНН ${legal.inn}`, legal.
 
 <template>
   <footer class="border-t border-border bg-bg">
-    <div class="container-page grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:gap-10 lg:py-20">
-      <div class="flex flex-col gap-4">
+    <div class="container-page grid grid-cols-2 gap-x-5 gap-y-8 py-10 md:grid-cols-[1.4fr_1fr_1fr] md:gap-10 md:py-12">
+      <div class="col-span-2 flex flex-col gap-3 md:col-span-1">
         <AppLogo class="self-start" />
-        <p class="max-w-xs font-display text-[1.625rem] leading-snug text-text">{{ brand.tagline }}</p>
-        <p class="max-w-sm text-sm text-muted">{{ brand.region }}</p>
+        <p class="font-display text-xl text-text">{{ brand.tagline }}</p>
+        <p class="flex items-center gap-2 text-sm text-muted">
+          <MapPin class="size-4 shrink-0 text-accent" :stroke-width="1.75" aria-hidden="true" />
+          {{ brand.region }}
+        </p>
 
         <address v-if="hasContacts" class="mt-2 flex flex-col gap-1.5 text-sm not-italic">
           <a v-if="contacts.phone && phoneHref" :href="phoneHref" class="w-fit hover:text-accent">{{ contacts.phone }}</a>
@@ -35,12 +39,12 @@ const legalLine = [legal.companyName, legal.inn && `ИНН ${legal.inn}`, legal.
       </div>
 
       <nav v-for="group in footerNavigation" :key="group.title" :aria-label="group.title">
-        <h2 class="eyebrow mb-4">{{ group.title }}</h2>
-        <ul class="flex flex-col gap-1">
+        <h2 class="text-sm font-semibold">{{ group.title }}</h2>
+        <ul class="mt-1 flex flex-col">
           <li v-for="link in group.links" :key="link.to">
             <NuxtLink
               :to="link.to"
-              class="inline-flex min-h-10 items-center text-[0.9375rem] text-text/85 transition-colors duration-(--motion-fast) hover:text-accent"
+              class="inline-flex min-h-11 items-center text-sm text-text-secondary transition-colors duration-(--motion-fast) hover:text-accent"
             >
               {{ link.label }}
             </NuxtLink>
@@ -49,11 +53,11 @@ const legalLine = [legal.companyName, legal.inn && `ИНН ${legal.inn}`, legal.
       </nav>
     </div>
 
-    <div class="container-page flex flex-col gap-3 border-t border-border/70 py-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
+    <div class="container-page flex flex-col justify-between border-t border-border/70 py-3 text-xs text-muted md:flex-row md:items-center">
       <p>© {{ year }} {{ brand.name }}<template v-if="legalLine"> · {{ legalLine }}</template></p>
       <ul class="flex flex-wrap gap-x-6 gap-y-2">
         <li v-for="link in legalLinks" :key="link.to">
-          <NuxtLink :to="link.to" class="inline-flex min-h-6 items-center underline-offset-4 hover:text-text hover:underline">
+          <NuxtLink :to="link.to" class="inline-flex min-h-11 items-center underline-offset-4 hover:text-text hover:underline">
             {{ link.label }}
           </NuxtLink>
         </li>

@@ -71,9 +71,10 @@ onBeforeUnmount(() => {
     @close="onClose"
   >
     <div class="container-page flex h-(--header-height) items-center justify-between">
-      <span class="text-[1.0625rem] font-bold tracking-[0.28em] uppercase" aria-hidden="true">{{ brand.name }}</span>
+      <AppLogo @click="emit('close')" />
       <button
         type="button"
+        autofocus
         class="-mr-2 inline-flex size-11 items-center justify-center rounded-button transition-colors duration-(--motion-fast) hover:bg-text/5"
         aria-label="Закрыть меню"
         @click="emit('close')"

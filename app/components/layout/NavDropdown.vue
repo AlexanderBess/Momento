@@ -148,8 +148,8 @@ onBeforeUnmount(() => {
     <button
       ref="trigger"
       type="button"
-      class="relative inline-flex items-center gap-1 rounded-button px-3.5 py-2 text-sm font-medium transition-colors duration-(--motion-fast) hover:text-text"
-      :class="open || sectionActive ? 'text-text' : 'text-text/80'"
+      class="inline-flex min-h-11 items-center gap-2 rounded-button border border-border px-3.5 text-sm font-semibold transition-colors duration-(--motion-fast) hover:bg-accent-soft hover:text-accent"
+      :class="open || sectionActive ? 'text-accent' : 'text-text-secondary'"
       :aria-expanded="open"
       :aria-controls="panelId"
       @click="onTriggerClick"

@@ -19,21 +19,21 @@ const props = withDefaults(
 )
 
 const variantClass: Record<Variant, string> = {
-  primary: 'bg-accent text-white hover:bg-accent-hover active:bg-accent-hover',
-  secondary: 'bg-surface text-text ring-1 ring-inset ring-border hover:ring-text/40',
+  primary: 'bg-accent text-white hover:bg-accent-hover active:bg-accent-active',
+  secondary: 'bg-transparent text-text ring-1 ring-inset ring-border hover:bg-accent-soft',
   ghost: 'bg-transparent text-text hover:bg-text/5',
 }
 
 const sizeClass: Record<Size, string> = {
-  md: 'h-11 px-5 text-sm',
-  lg: 'h-13 px-7 text-[0.9375rem]',
+  md: 'min-h-12 px-6 text-sm',
+  lg: 'min-h-14 px-8 text-[0.9375rem]',
 }
 
 const classes = computed(() => [
   'group/button inline-flex shrink-0 select-none items-center justify-center gap-2 rounded-button font-semibold tracking-[0.01em]',
   'transition-[background-color,color,box-shadow,translate,scale] duration-(--motion-normal) ease-standard',
   // Microinteraction: 1px lift on hover (pointer devices only), gentle press on tap/click.
-  'hover:-translate-y-px active:translate-y-0 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
+  'motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50',
   variantClass[props.variant],
   sizeClass[props.size],
   props.block && 'w-full',

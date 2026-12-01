@@ -5,9 +5,10 @@ import { brand } from '~/config/brand'
 <template>
   <NuxtLink
     to="/"
-    class="inline-flex items-center rounded-sm text-[1.0625rem] font-bold tracking-[0.28em] text-text uppercase transition-opacity duration-(--motion-fast) hover:opacity-75"
+    class="inline-flex min-h-11 shrink-0 flex-col justify-center gap-0.5 rounded-xs text-text transition-opacity duration-(--motion-fast) hover:opacity-75"
     :aria-label="`${brand.name} — на главную`"
   >
-    {{ brand.name }}
+    <span class="text-[1.125rem] leading-none font-bold tracking-[0.26em]">{{ brand.name }}</span>
+    <span class="text-[0.5625rem] leading-none font-bold tracking-[0.2em] text-accent">CREATIVE EVENTS</span>
   </NuxtLink>
 </template>
