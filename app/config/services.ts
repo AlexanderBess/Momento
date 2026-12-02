@@ -1,4 +1,4 @@
-import type { ImageAsset, Service, ServiceSlug } from '~/types/service'
+import type { ImageAsset, OrderServiceSlug, Service, ServiceSlug } from '~/types/service'
 
 /**
  * Service catalogue. Images are `null` until real photos are added
@@ -8,6 +8,7 @@ import type { ImageAsset, Service, ServiceSlug } from '~/types/service'
 export const services: Service[] = [
   {
     slug: 'booth',
+    availability: 'disabled',
     title: 'AI-фотобудка',
     summary: 'Снимки гостей в новых образах с помощью AI.',
     href: '/services/booth',
@@ -16,13 +17,15 @@ export const services: Service[] = [
   },
   {
     slug: 'photography',
-    title: 'Фотосъёмка',
-    summary: 'Репортажи и портреты на частных и корпоративных событиях.',
+    availability: 'available',
+    title: 'Фотосессии',
+    summary: 'Портретные и семейные фотосессии, Love Story и репортажи.',
     href: '/services/photography',
     image: { src: null, alt: 'Фотограф снимает праздничное событие', width: 1200, height: 1500 },
   },
   {
     slug: 'photozones',
+    availability: 'disabled',
     title: 'Фотозоны',
     summary: 'Стильные декорации для любого формата',
     href: '/services/photozones',
@@ -30,15 +33,42 @@ export const services: Service[] = [
   },
   {
     slug: 'photobooks',
+    availability: 'available',
     title: 'Фотокниги',
     summary: 'Персональные фотокниги и выпускные альбомы.',
     href: '/services/photobooks',
     image: { src: null, alt: 'Раскрытая печатная фотокнига', width: 1200, height: 1500 },
   },
+  {
+    slug: 'photo-gifts',
+    availability: 'development',
+    title: 'Фотоподарки',
+    summary: 'Подарки с вашими фотографиями.',
+    href: '/services/photo-gifts',
+    image: { src: null, alt: '', width: 1200, height: 1500 },
+  },
+  {
+    slug: 'personal-adventures',
+    availability: 'development',
+    title: 'Персональные приключения',
+    summary: 'Впечатления для близких.',
+    href: '/services/personal-adventures',
+    image: { src: null, alt: '', width: 1200, height: 1500 },
+  },
 ]
 
-/** Public discovery. Legacy services remain in the catalogue for saved positions and direct routes. */
-export const publicServices = services.filter(({ slug }) => slug !== 'photozones')
+/** Development placeholders are linked only in development. */
+export const publicServices = services.filter(({ availability }) =>
+  availability === 'available' || (availability === 'development' && import.meta.dev),
+)
+
+export function findPublicService(slug: string): Service | undefined {
+  return publicServices.find((service) => service.slug === slug)
+}
+
+export function isOrderableService(slug: unknown): slug is OrderServiceSlug {
+  return services.some((service) => service.slug === slug && service.availability === 'available')
+}
 
 /** Generated demonstration images for editorial service cards. */
 export const serviceCardImages: Partial<Record<ServiceSlug, ImageAsset>> = {
@@ -48,5 +78,5 @@ export const serviceCardImages: Partial<Record<ServiceSlug, ImageAsset>> = {
 }
 
 export function findService(slug: string): Service | undefined {
-  return services.find((service) => service.slug === (slug as ServiceSlug))
+  return services.find((service) => service.slug === slug)
 }

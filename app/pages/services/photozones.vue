@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { brand } from '~/config/brand'
+import { isOrderableService } from '~/config/services'
 
-definePageMeta({ service: 'photozones' })
+definePageMeta({ service: 'photozones', validate: () => isOrderableService('photozones') })
 
 // Bespoke page for the photo zones service — takes precedence over services/[slug].vue.
 const title = 'Фотозоны в аренду — свадьбы, дни рождения, события'

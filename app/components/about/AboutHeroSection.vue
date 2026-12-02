@@ -1,5 +1,6 @@
 
 <script setup lang="ts">
+import { brand } from '~/config/brand'
 import type { ImageAsset } from '~/types/service'
 
 const heroImage: ImageAsset = {
@@ -16,7 +17,7 @@ const heroImage: ImageAsset = {
       <div class="grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-12 lg:gap-20">
         <div class="flex flex-col items-start gap-6 md:py-8 lg:py-12">
           <p class="eyebrow motion-safe:animate-hero-enter">
-            О студии MOMENTO
+            {{ brand.positioning }}
           </p>
 
           <h1
@@ -29,7 +30,7 @@ const heroImage: ImageAsset = {
           <p
             class="max-w-[29rem] text-lead text-muted motion-safe:animate-hero-enter motion-safe:[animation-delay:80ms]"
           >
-            Мы — семейная креативная студия. Объединяем творчество и технологии,
+            Мы — семейная команда MOMENTO. Объединяем творчество и технологии,
             чтобы помогать сохранять важные моменты в фотографиях и вещах,
             к которым хочется возвращаться.
           </p>

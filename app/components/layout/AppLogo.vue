@@ -9,6 +9,6 @@ import { brand } from '~/config/brand'
     :aria-label="`${brand.name} — на главную`"
   >
     <span class="text-[1.125rem] leading-none font-bold tracking-[0.26em]">{{ brand.name }}</span>
-    <span class="text-[0.5625rem] leading-none font-bold tracking-[0.2em] text-accent">CREATIVE EVENTS</span>
+    <span class="text-[0.5625rem] leading-none font-bold tracking-[0.2em] text-accent">ПОДАРКИ И ВПЕЧАТЛЕНИЯ</span>
   </NuxtLink>
 </template>

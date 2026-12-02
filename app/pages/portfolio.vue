@@ -1,3 +1,3 @@
 <template>
-  <PageStub title="Портфолио" description="Здесь появятся работы с наших мероприятий." />
+  <PageStub title="Портфолио" description="Здесь появятся работы студии MOMENTO." />
 </template>

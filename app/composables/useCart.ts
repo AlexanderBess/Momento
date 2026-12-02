@@ -1,6 +1,6 @@
 import type { CartAddResult, CartItem, CartItemInput } from '~/types/cart'
 import type { ServiceSlug } from '~/types/service'
-import { services } from '~/config/services'
+import { findService, isOrderableService } from '~/config/services'
 import { createId, sortKeys } from '~/lib/ids'
 import { normalizePhotobookRequestPrice } from '#shared/photobookCollection'
 import { isPersonalPhotobookOrder } from '#shared/photobookGuide'
@@ -31,16 +31,15 @@ interface StoredCart {
   items: CartItem[]
 }
 
-const serviceSlugs = new Set<string>(services.map((s) => s.slug))
-
 function isItem(item: unknown): item is CartItem {
   if (typeof item !== 'object' || item === null) return false
   const i = item as Record<string, unknown>
+  const service = typeof i.service === 'string' ? findService(i.service) : undefined
   return (
     typeof i.id === 'string' &&
     typeof i.key === 'string' &&
     typeof i.title === 'string' &&
-    serviceSlugs.has(i.service as string) &&
+    service !== undefined && service.availability !== 'development' &&
     Array.isArray(i.details) &&
     (i.price === null || typeof i.price === 'number') &&
     Number.isInteger(i.quantity) &&
@@ -50,10 +49,11 @@ function isItem(item: unknown): item is CartItem {
   )
 }
 
-/** Drops anything that is not a well-formed position (old versions, manual edits). */
-function sanitize(list: unknown[]): CartItem[] {
+/** Drops unavailable and duplicate positions from a list of well-formed items. */
+function sanitize(list: CartItem[]): CartItem[] {
   const seen = new Set<string>()
-  return list.filter(isItem).filter((item) => {
+  return list.filter((item) => {
+    if (!isOrderableService(item.service)) return false
     // One position per key and per id, whatever the storage contains.
     const fresh = !seen.has(item.key) && !seen.has(`#${item.id}`)
     seen.add(item.key)
@@ -73,7 +73,20 @@ export function readStoredCart(storage: Storage, now = Date.now()): { items: Car
       const data = JSON.parse(raw) as Partial<StoredCart>
       const last = typeof data.lastActivityAt === 'number' ? data.lastActivityAt : null
       if (last === null || now - last >= CART_TTL_MS) return { items: [], lastActivityAt: null, expired: true }
-      return { items: sanitize(Array.isArray(data.items) ? data.items : []), lastActivityAt: last, expired: false }
+      const list = Array.isArray(data.items) ? data.items : []
+      const items = sanitize(list.filter(isItem))
+      if (items.length < list.length) {
+        try {
+          if (items.length) {
+            storage.setItem(CART_STORAGE_KEY, JSON.stringify({ version: 2, lastActivityAt: last, items } satisfies StoredCart))
+          } else {
+            storage.removeItem(CART_STORAGE_KEY)
+          }
+        } catch {
+          // Keep the valid positions in memory if storage is read-only.
+        }
+      }
+      return { items, lastActivityAt: last, expired: false }
     }
 
     // v1 stored a bare array without ids or activity time: migrate once.
@@ -81,11 +94,19 @@ export function readStoredCart(storage: Storage, now = Date.now()): { items: Car
     if (legacy) {
       const data: unknown = JSON.parse(legacy)
       const list = Array.isArray(data) ? data : []
-      const items = sanitize(list.map((item) => (typeof item === 'object' && item ? { id: createId('pos'), ...item } : item)))
-      const last = items.reduce((max, i) => Math.max(max, typeof i.updatedAt === 'number' ? i.updatedAt : 0), 0) || now
-      storage.removeItem(LEGACY_STORAGE_KEY)
-      if (now - last >= CART_TTL_MS) return { items: [], lastActivityAt: null, expired: true }
-      storage.setItem(CART_STORAGE_KEY, JSON.stringify({ version: 2, lastActivityAt: last, items } satisfies StoredCart))
+      const positions = list.map((item) => (typeof item === 'object' && item ? { id: createId('pos'), ...item } : item)).filter(isItem)
+      const last = positions.reduce((max, i) => Math.max(max, typeof i.updatedAt === 'number' ? i.updatedAt : 0), 0) || now
+      const expired = now - last >= CART_TTL_MS
+      const items = expired ? [] : sanitize(positions)
+      try {
+        if (items.length) {
+          storage.setItem(CART_STORAGE_KEY, JSON.stringify({ version: 2, lastActivityAt: last, items } satisfies StoredCart))
+        }
+        storage.removeItem(LEGACY_STORAGE_KEY)
+      } catch {
+        // Keep the valid positions in memory if migration cannot be saved.
+      }
+      if (expired) return { items, lastActivityAt: null, expired }
       return { items, lastActivityAt: last, expired: false }
     }
   } catch {

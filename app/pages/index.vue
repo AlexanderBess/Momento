@@ -15,7 +15,6 @@ useSeoMeta({
   <div class="home-page">
     <HomeHeroSection />
     <ServicesSection />
-    <AIPhotoBoothSection />
     <ApproachSection />
     <GraduationSection />
     <FinalCTASection />

@@ -1,4 +1,4 @@
-import type { ServiceSlug } from './service'
+import type { OrderServiceSlug } from './service'
 
 /**
  * One position of the shared MOMENTO selection («Моя подборка»).
@@ -18,7 +18,7 @@ export interface CartItem {
    * - photobooks: one per collection preset, individual configuration, graduation group or legacy project.
    */
   key: string
-  service: ServiceSlug
+  service: OrderServiceSlug
   /** Main line, e.g. «Фотозоны — «Шалфейная арка»». */
   title: string
   /** Kind of the position, e.g. «Готовая фотозона» / «Индивидуальный проект». */

@@ -2,10 +2,13 @@ import type { ImageAsset } from '#shared/imageAsset'
 
 export type { ImageAsset } from '#shared/imageAsset'
 
-export type ServiceSlug = 'booth' | 'photography' | 'photozones' | 'photobooks'
+export type OrderServiceSlug = 'booth' | 'photography' | 'photozones' | 'photobooks'
+export type ServiceSlug = OrderServiceSlug | 'photo-gifts' | 'personal-adventures'
 
-export interface Service {
-  slug: ServiceSlug
+export type Service = (
+  | { slug: OrderServiceSlug; availability: 'available' | 'disabled' }
+  | { slug: Exclude<ServiceSlug, OrderServiceSlug>; availability: 'development' }
+) & {
   title: string
   /** One-line card caption. */
   summary: string
@@ -20,12 +23,6 @@ export interface Service {
  * (transitions.css). Set per page with `definePageMeta({ service: '…' })`; pages without it are neutral.
  */
 export type ServiceTheme = 'photozones' | 'photography' | 'photobooks' | 'photobooth'
-
-declare module '#app' {
-  interface PageMeta {
-    service?: ServiceTheme
-  }
-}
 
 /** Page transition preset: the destination page's theme, or `neutral` for every other page. */
 export type TransitionPreset = ServiceTheme | 'neutral'

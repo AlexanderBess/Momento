@@ -3,11 +3,9 @@ import { brand } from '~/config/brand'
 
 useSeoMeta({
   title: 'О нас',
-  description:
-    'MOMENTO — семейная креативная студия по фотосъёмке, фотозонам, AI-фотобудке и фотокнигам. О нас, нашей философии и подходе к созданию воспоминаний.',
+  description: brand.description,
   ogTitle: `О нас — ${brand.name}`,
-  ogDescription:
-    'MOMENTO — семейная креативная студия по фотосъёмке, фотозонам, AI-фотобудке и фотокнигам.',
+  ogDescription: brand.description,
   ogType: 'website',
   ogLocale: 'ru_RU',
 })

@@ -37,12 +37,12 @@ const ctaImage: ImageAsset = {
           <SectionHeading
             v-reveal
             as="h2"
-            title="У каждого события своя история. Давайте сохраним вашу"
+            title="У каждой истории есть момент, который хочется сохранить"
             heading-id="about-cta-title"
           />
 
           <p v-reveal="80" class="mt-5 max-w-[34rem] leading-relaxed text-muted">
-            Расскажите нам о своём событии, а мы поможем найти способ сделать его ещё особеннее.
+            Расскажите, что хотите сохранить или кому хотите подарить особенное.
           </p>
 
           <div v-reveal="160" class="mt-8">

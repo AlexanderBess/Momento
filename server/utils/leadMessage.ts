@@ -14,13 +14,12 @@ import {
 import { INDIVIDUAL_PHOTOBOOK_ORDER, photobookGuideDetails, readPhotobookGuideOrder } from '#shared/photobookGuide'
 import { GRADUATION_PHOTOBOOK_ORDER, graduationOrderDetails, readGraduationOrder } from '#shared/graduationPhotobook'
 import { findPreset } from '../../app/config/photobook/presets'
+import { isOrderableService } from '../../app/config/services'
 
 /**
  * Turning an untrusted request body into a clean LeadRequest, and a LeadRequest into the text of
  * the Telegram message for the MOMENTO work chat.
  */
-
-const SERVICES = ['booth', 'photography', 'photozones', 'photobooks'] as const
 
 const str = (value: unknown, max: number): string => (typeof value === 'string' ? value.trim().slice(0, max) : '')
 const optStr = (value: unknown, max: number): string | null => str(value, max) || null
@@ -31,11 +30,12 @@ export function sanitizeLead(body: unknown): LeadRequest | null {
   const b = body as Record<string, unknown>
   const contact = (b.contact ?? {}) as Record<string, unknown>
   const event = (b.event ?? {}) as Record<string, unknown>
-  const rawItems = Array.isArray(b.items) ? b.items.slice(0, LIMITS.items) : []
+  const rawItems = Array.isArray(b.items) ? b.items : []
+  if (rawItems.some((item) => item && typeof item === 'object' && !isOrderableService(item.service))) return null
 
   const items: LeadItem[] = rawItems
+    .slice(0, LIMITS.items)
     .filter((i): i is Record<string, unknown> => Boolean(i) && typeof i === 'object')
-    .filter((i) => SERVICES.includes(i.service as (typeof SERVICES)[number]))
     .map((i) => ({
       id: str(i.id, 64),
       service: i.service as LeadItem['service'],

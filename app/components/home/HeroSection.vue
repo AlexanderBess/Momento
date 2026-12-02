@@ -28,13 +28,10 @@ const prints = [
 <template>
   <section class="home-hero container-page" aria-labelledby="hero-title">
     <div class="home-hero__copy">
-      <p class="eyebrow text-accent">Фотоуслуги для ваших событий</p>
+      <p class="eyebrow text-accent">{{ brand.positioning }}</p>
       <h1 id="hero-title" class="home-hero__title font-display">
-        Сохраняем<br> ваши главные <em class="text-accent">моменты</em>
+        Для тех, кому хочется подарить <em class="text-accent">особенное</em>
       </h1>
-      <p class="max-w-md text-lead text-text-secondary">
-        Фотосъёмка, AI-фотобудка и фотокниги для частных и корпоративных событий.
-      </p>
       <BaseButton to="/#services" size="lg">Выбрать услуги</BaseButton>
       <p class="flex items-center gap-2 text-sm text-muted">
         <MapPin class="size-4 shrink-0 text-accent" :stroke-width="1.75" aria-hidden="true" />

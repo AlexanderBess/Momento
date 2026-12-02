@@ -2,7 +2,7 @@
 import { ArrowUpRight, BookOpen, Sparkles, Star } from '@lucide/vue'
 import type { Component } from 'vue'
 import { photographyCrossSell } from '~/config/photography'
-import { findService } from '~/config/services'
+import { findPublicService } from '~/config/services'
 import type { ServiceSlug } from '~/types/service'
 
 /*
@@ -14,7 +14,7 @@ import type { ServiceSlug } from '~/types/service'
 const icons: Partial<Record<ServiceSlug, Component>> = { photobooks: BookOpen, photozones: Star, booth: Sparkles }
 
 const items = photographyCrossSell
-  .map((item) => ({ ...item, page: findService(item.service), icon: icons[item.service] ?? Sparkles }))
+  .map((item) => ({ ...item, page: findPublicService(item.service), icon: icons[item.service] ?? Sparkles }))
   .filter((item) => item.page !== undefined)
 </script>
 

@@ -18,6 +18,7 @@ export interface SocialLink {
 
 export interface BrandConfig {
   name: string
+  positioning: string
   tagline: string
   description: string
   region: string
@@ -39,9 +40,9 @@ export interface BrandConfig {
 
 export const brand: BrandConfig = {
   name: 'MOMENTO',
-  tagline: 'Сохраняем главное',
-  description:
-    'Фотосъёмка, AI-фотобудка и фотокниги для частных и корпоративных событий в Новосибирске и Бердске.',
+  positioning: 'Студия персональных подарков и впечатлений',
+  tagline: 'Для тех, кому хочется подарить особенное',
+  description: 'MOMENTO — студия персональных подарков и впечатлений в Новосибирске и Бердске.',
   region: 'Новосибирск · Бердск',
   contacts: {
     phone: null,

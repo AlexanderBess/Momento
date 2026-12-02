@@ -263,7 +263,7 @@ const minDate = todayIso()
                 @click="form.eventOpen = !form.eventOpen"
               >
                 <span class="flex flex-col">
-                  <span class="font-display text-[1.625rem] leading-tight">О мероприятии</span>
+                  <span class="font-display text-[1.625rem] leading-tight">Детали заявки</span>
                   <span class="text-sm text-muted">Необязательно — дата, место и пожелания для всей заявки</span>
                 </span>
                 <ChevronDown
