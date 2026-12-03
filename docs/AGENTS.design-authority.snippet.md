@@ -1,0 +1,3 @@
+# MOMENTO Design Authority — merge into existing AGENTS.md
+
+Before any UI, UX, catalog or public-content change, read `docs/design-authority/README.md`, `DESIGN-LOCK.md` and task-relevant documents. Reuse existing tokens and components. Do not change approved design decisions without explicit owner approval and a recorded decision. Treat PENDING decisions as proposals, never as approved. Keep release scope narrow; do not implement seasonal styling or speculative services before launch. Report changed files, deviations, targeted checks actually run, and blockers. Never invent prices, claims, contacts or proof of successful delivery. Do not overwrite unrelated AGENTS instructions. For release, follow RELEASE-CHECKLIST.md.

@@ -1,5 +1,80 @@
 # Project status
 
+## 3 December 2026 · MD-04 photography ready for owner visual review
+
+The photography page uses Warm Memories on the hero, editorial examples, selected tariff and Signature CTA. The hero keeps the photo-left composition on desktop and puts the heading and actions first on mobile. Studio and outdoor locations sit alongside individual projects and school photography. A separate section shows photography genres and labelled illustrations. The hero, photography submenu and mobile shortcut link to the existing tariff controls. School and custom projects use the existing individual-terms option and checkout comment. Existing package IDs, prices, options and request handling were retained.
+
+Changed `app/pages/services/photography.vue`, `app/config/{navigation,photography}.ts` and `app/components/photography/{PhotographyHero,PhotographyFormats,PhotographyPricing,PhotographyExtras,PhotographyProcess,PhotographerIntroduction,PhotographyFaq,PhotographyCta,PhotographyStickyCta}.vue`.
+
+The hero camera illustration comes from `public/images/shared/services/photography.webp`. The genre and school illustrations reuse `momento-memories.webp` and `graduation-memories.webp` from `public/images/pages/home/sections/`. Each has a visible illustration caption. The photographer introduction uses text while the portrait is pending.
+
+### Photography assets for owner review
+
+Suggested WebP targets follow the approved asset architecture. Photography examples require permission for public use, including for any identifiable students.
+
+| Target path | Aspect ratio and dimensions | Composition |
+| --- | --- | --- |
+| `public/images/pages/photography/hero.webp` | 4:5, 1920 × 2400 | One expressive portrait or an intimate frame of a couple. Keep faces and gestures inside the centre of the portrait crop. |
+| `public/images/portfolio/photography/studio.webp` | 4:5, 1600 × 2000 | Individual portrait in soft studio light with a visible studio backdrop. |
+| `public/images/portfolio/photography/outdoor.webp` | 3:2, 2400 × 1600 | A couple or family in natural light with enough street or landscape context to show the location. |
+| `public/images/portfolio/photography/custom-project.webp` | 3:2, 2400 × 1600 | One frame from an approved bespoke project that shows its concept through the subject and setting. |
+| `public/images/portfolio/photography/school.webp` | 3:2, 2400 × 1600 | A class group or detail of a school session with permission for all identifiable participants. Keep the full group inside the crop. |
+| `public/images/pages/photography/photographer.webp` | 4:5, 1200 × 1500 | An approved portrait of the MOMENTO photographer at work or in their shooting space. |
+
+The owner still needs to confirm studio rental terms, package inclusions and delivery timing before publication. The existing tariffs display «По запросу».
+
+### MD-04 validation
+
+- One `npm run typecheck`, targeted ESLint and `git diff --check` passed.
+- Local Chrome at 1440 × 900 and 390 × 844 verified the photography submenu and anchor positioning, keyboard dismissal and focus return on desktop, mobile pricing shortcut, tariff and add-on selection, request drawer, and carryover to checkout. The school and custom path selected individual terms and focused the request summary. Layout checks found no horizontal overflow at 360, 390, 768, 1024 or 1440 CSS px.
+- Full-page captures were reviewed at both sizes and saved in `.cache/md04/` as `photography-desktop.png` and `photography-mobile.png`. The dev overlay and transient sticky shortcut were hidden for the captures. The shortcut was exercised in the mobile browser check.
+- Chrome reported one dynamic import fetch error during local dev startup. The page hydrated and all interaction assertions passed. Screenshots and interaction checks used Chrome emulation. No inquiry was sent.
+
+## 2 December 2026 · MD-03.1 signature visual refinement
+
+Homepage cards use the owner-approved `public/images/shared/services/printing.webp` and `personal-games.webp`, both 1448 × 1086 WebP with alpha. All four cards extend their artwork 24 px above the media backing on desktop and 12 px on mobile. The desktop games banner uses 18% less vertical padding. The occasions heading now reads «По какому поводу выбираете подарок?».
+
+Changed `app/config/services.ts`, `app/components/home/ServiceCard.vue`, `app/components/home/OccasionsSection.vue` and `app/assets/css/home.css`.
+
+One typecheck, targeted ESLint and whitespace checks passed. Local Chrome checks at 1440 and 390 CSS px confirmed image loading, measured overhang, desktop alignment, availability gating and no horizontal overflow. Both card screenshots were reviewed.
+
+## 2 December 2026 · MD-03 homepage finalized
+
+The homepage follows the approved order from hero through Signature CTA. It keeps the original responsive artwork and approved slogan. The hero reads «Подарите особенное.» and links through «Выбрать подарок». Four themed collection cards share a 4:3 media frame with a small overhang inside the card. Print and games appear as noninteractive «В разработке» previews. Occasion recommendations and the shared request drawer point to available services. One fixed-height header control opens the existing request drawer and shows the item count.
+
+- `app/pages/index.vue`, `app/assets/css/home.css` and `app/config/services.ts` cover section order, styling and catalog visuals.
+- `app/components/home/{HeroSection,ServicesSection,ServiceCard,OccasionsSection,PersonalGamesSection,GraduationSection,ApproachSection}.vue` cover hero copy, collection card markup, recommendation eligibility and editorial sections.
+- `app/components/layout/AppHeader.vue` and `app/components/selection/SelectionDrawer.vue` cover the consolidated request control and available drawer links.
+
+### Homepage asset follow-up from MD-03
+
+The existing hero crops (desktop 1328 × 793, mobile 1024 × 1536), story compositions and CTA ribbon were reused. The dedicated replacements below were supplied and approved in MD-03.1.
+
+| Manifest entry | Target and composition |
+| --- | --- |
+| HOME-CARDS-03 | `public/images/shared/services/printing.webp`. Rose Atelier still life showing physical photo prints, a photo magnet and a desk calendar at plausible scale. Keep prints in the foreground and use only confirmed products. |
+| HOME-CARDS-04 | `public/images/shared/services/personal-games.webp`. Midnight Stories concept with one browser screen, a readable character silhouette and a clear scene. Use a different crop or composition from the homepage banner and identify the image as an illustration. |
+
+**Validation.** One typecheck, targeted ESLint and whitespace checks passed. A local Chrome check at 1440 and 390 CSS px verified responsive artwork, section order, image loading, no horizontal overflow, the sticky header height, request drawer and counter, keyboard focus, desktop and mobile category navigation, the graduation recommendation and HTTP 200 for the linked service, photobook and checkout pages. Full-page screenshots were captured. Production validation remains in MD-09.
+
+## 2 December 2026 · MD-01/02 global design foundation
+
+Implemented on `feature/momento-v3-production` after owner acceptance of [MD-00](design-authority/REPOSITORY-AUDIT.md). The existing styles now carry Signature Lavender and all four approved service palettes, local Manrope and Noto Serif Display, responsive typography and grid, and shared motion durations. Seasonal decoration remains off.
+
+- **Tokens and motion.** `app/assets/css/{tokens,main,animations,transitions,home}.css`, `app/plugins/page-transitions.client.ts`, `app/types/service.ts` and `nuxt.config.ts`. The route reveal is now a short fade. The existing progress strip stays non-interactive.
+- **Navigation.** `app/config/navigation.ts`, `app/types/navigation.ts` and `app/components/layout/{AppHeader,AppFooter,AppLogo,NavDropdown,MobileNavigation,PageLoader}.vue`. Both menus and the footer link to the two available categories. Desktop uses adjacent disclosure buttons and a fixed-height sticky row. Mobile retains the native dialog. The request counter, drawer and checkout remain available. Contact fields still render only when configured.
+- **Components.** `app/components/ui/{BaseButton,SectionHeading,PhotoFrame,BrandMark}.vue`, `app/components/home/{ServiceCard,FinalCTASection}.vue`, `app/components/about/{OurStorySection,FinalCtaSection}.vue` and `app/components/photography/{PhotographyHero,PhotographyPricing}.vue`. Existing home assets, hero and CTA compositions, photography pricing interactions and photo frames were reused. The original home CTA star now serves the shared logo and signature CTAs. Available home cards use one link and existing demonstration images.
+
+**Validation.** `npm run typecheck`, targeted ESLint, the brand and service palette comparison against the approved JSON, and `git diff --check` passed. Local Chrome smoke at 1280 and 390 CSS px covered the sticky desktop header, direct links, keyboard disclosure and Escape focus return, mobile disclosure and request link, and no horizontal overflow on home. The desktop pricing action updated the request count and opened the drawer. Reduced motion was checked at the mobile viewport. Both screenshots were reviewed. These were dev-server checks with emulated mobile. Production build, physical devices, the full accessibility matrix and lead delivery remain unverified.
+
+## Remaining MD-03–09 integration
+
+The owner confirmed the business phone and four social handles. The shared footer uses `app/config/brand.ts` for the dial link and verified Telegram, VK and Instagram profiles. MAX is displayed as a handle while a public profile URL remains unverified. Review contact placement on About, Contacts and checkout recovery during MD-08.
+
+MD-04/05 apply the full photography and photobook blueprints, approved imagery and confirmed terms. MD-06/07 supply print and games pages, approved visuals and shared request entry points before those categories appear in navigation. MD-08 finishes About, Contacts, privacy and checkout recovery. MD-09 requires candidate validation and actual operator receipt before owner go/no-go. Full four-category navigation and production delivery remain release-candidate checks.
+
+Older status entries below describe earlier branches and checks.
+
 **24 November 2026 · FE-02 navigation implemented · commercial launch blocked.** FE-01 was approved and Phase 01 authorization covered FE-02. Approved service-area wording and a monitored fallback channel are still due under BUS-01 and OPS-01. The next backlog dependency is BUS-01. After supplier and owner approval, BOOK-01 is the next implementation task. See the [backlog](BACKLOG.md).
 
 ## Phase 01 FE-02

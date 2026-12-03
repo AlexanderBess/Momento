@@ -5,7 +5,7 @@ export interface NavLink {
   description?: string
 }
 
-/** A header item: a plain link, or a section whose `children` open in a dropdown. */
+/** A direct header link with an optional adjacent disclosure for its child links. */
 export interface NavItem extends NavLink {
   children?: NavLink[]
 }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ArrowUpRight, ChevronDown, X } from '@lucide/vue'
+import { ChevronDown, X } from '@lucide/vue'
 import { brand } from '~/config/brand'
-import { mainNavigation, primaryCta } from '~/config/navigation'
+import { cartLink, mainNavigation } from '~/config/navigation'
 
 /**
  * Mobile menu built on the native <dialog> element:
@@ -9,7 +9,6 @@ import { mainNavigation, primaryCta } from '~/config/navigation'
  */
 const props = defineProps<{ open: boolean }>()
 const emit = defineEmits<{ close: [] }>()
-const route = useRoute()
 
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
 const shown = ref(false)
@@ -86,64 +85,51 @@ onBeforeUnmount(() => {
     <nav aria-label="Основная навигация" class="container-page flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain pt-6 pb-8">
       <ul class="flex flex-col">
         <li v-for="item in mainNavigation" :key="item.to" class="border-b border-border/70">
-          <template v-if="item.children?.length">
+          <div class="flex items-center">
+            <NuxtLink
+              :to="item.to"
+              class="flex min-h-14 min-w-0 flex-1 items-center py-2 text-base font-semibold aria-[current=page]:text-accent"
+              @click="emit('close')"
+            >
+              {{ item.label }}
+            </NuxtLink>
             <button
+              v-if="item.children?.length"
               type="button"
-              class="flex min-h-16 w-full items-center justify-between py-3 text-left font-display text-[2rem] leading-tight"
-              :class="item.children.some((child) => child.to === route.path) && 'text-accent'"
+              class="inline-flex size-11 shrink-0 items-center justify-center rounded-button text-accent hover:bg-accent-soft"
+              :aria-label="`Разделы категории «${item.label}»`"
               :aria-expanded="expanded === item.to"
               :aria-controls="sectionId(item.to)"
               @click="toggle(item.to)"
             >
-              {{ item.label }}
               <ChevronDown
-                class="size-5 text-muted-soft transition-transform duration-(--motion-normal) ease-standard"
+                class="size-5 motion-safe:transition-transform motion-safe:duration-(--motion-fast) ease-standard"
                 :class="expanded === item.to && 'rotate-180'"
-                :stroke-width="1.5"
                 aria-hidden="true"
               />
             </button>
-
-            <!-- grid-rows 0fr → 1fr animates to the content's natural height. -->
-            <div
-              :id="sectionId(item.to)"
-              class="grid transition-[grid-template-rows,opacity] duration-(--motion-normal) ease-standard"
-              :class="expanded === item.to ? 'grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'"
-            >
-              <ul class="min-h-0 overflow-hidden pb-3">
-                <li v-for="child in item.children" :key="child.to">
-                  <NuxtLink
-                    :to="child.to"
-                    class="-mx-3 block rounded-button px-3 py-2.5 transition-colors duration-(--motion-fast) hover:bg-text/5 aria-[current=page]:bg-text/5"
-                    @click="emit('close')"
-                  >
-                    <span class="block text-base font-medium">{{ child.label }}</span>
-                    <span v-if="child.description" class="block text-sm leading-snug text-muted">
-                      {{ child.description }}
-                    </span>
-                  </NuxtLink>
-                </li>
-              </ul>
-            </div>
-          </template>
-          <NuxtLink
-            v-else
-            :to="item.to"
-            class="group flex min-h-16 items-center justify-between py-3 font-display text-[2rem] leading-tight aria-[current=page]:text-accent"
-            @click="emit('close')"
+          </div>
+          <Transition
+            enter-active-class="motion-safe:transition-[opacity,translate] motion-safe:duration-(--motion-fast) ease-standard"
+            enter-from-class="motion-safe:opacity-0 motion-safe:-translate-y-1"
           >
-            {{ item.label }}
-            <ArrowUpRight
-              class="size-5 text-muted-soft transition-transform duration-(--motion-normal) ease-standard group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              :stroke-width="1.5"
-              aria-hidden="true"
-            />
-          </NuxtLink>
+            <ul v-if="item.children?.length" v-show="expanded === item.to" :id="sectionId(item.to)" class="pb-2 ps-3">
+              <li v-for="child in item.children" :key="child.to">
+                <NuxtLink
+                  :to="child.to"
+                  class="flex min-h-11 items-center rounded-button px-2 text-sm text-text-secondary hover:bg-accent-soft hover:text-accent aria-[current=page]:text-accent"
+                  @click="emit('close')"
+                >
+                  {{ child.label }}
+                </NuxtLink>
+              </li>
+            </ul>
+          </Transition>
         </li>
       </ul>
 
       <div class="mt-auto pt-10">
-        <BaseButton :to="primaryCta.to" size="lg" block @click="emit('close')">{{ primaryCta.label }}</BaseButton>
+        <BaseButton :to="cartLink.to" size="lg" block @click="emit('close')">{{ cartLink.label }}</BaseButton>
         <p class="mt-4 text-center text-sm text-muted">{{ brand.region }}</p>
       </div>
     </nav>
@@ -163,10 +149,10 @@ onBeforeUnmount(() => {
 @media (prefers-reduced-motion: no-preference) {
   .mobile-nav {
     transition:
-      opacity var(--motion-normal) var(--ease-standard),
-      transform var(--motion-normal) var(--ease-enter),
-      overlay var(--motion-normal) allow-discrete,
-      display var(--motion-normal) allow-discrete;
+      opacity var(--motion-fast) var(--ease-standard),
+      transform var(--motion-fast) var(--ease-enter),
+      overlay var(--motion-fast) allow-discrete,
+      display var(--motion-fast) allow-discrete;
     opacity: 0;
     transform: translateY(-8px);
   }

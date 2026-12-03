@@ -13,10 +13,7 @@ import type { TransitionPreset } from '~/types/service'
  *   - browser swipe-back gestures that animate on their own (Safari);
  *   - browsers without the API (instant switch, nothing breaks).
  *
- * This plugin only resolves the preset: the destination page's `service` meta (definePageMeta), or
- * `neutral` for every other page. It is written to <html data-page-transition>, which the
- * ::view-transition-* rules in assets/css/transitions.css read. The pseudo-elements are built after
- * the router guards run, so the attribute is always in place in time.
+ * The destination's service metadata is kept for the non-blocking progress indicator.
  */
 export default defineNuxtPlugin(() => {
   const router = useRouter()
@@ -25,6 +22,5 @@ export default defineNuxtPlugin(() => {
   router.beforeEach((to) => {
     const preset: TransitionPreset = to.meta.service ?? 'neutral'
     target.value = preset
-    document.documentElement.dataset.pageTransition = preset
   })
 })

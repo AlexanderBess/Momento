@@ -6,7 +6,7 @@
 @keyframes hero-enter {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -50,7 +50,7 @@
  */
 .reveal-pending {
   opacity: 0;
-  transform: translateY(var(--reveal-distance, 16px));
+  transform: translateY(var(--reveal-distance, 12px));
 }
 
 .reveal-active {

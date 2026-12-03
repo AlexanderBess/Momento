@@ -1,126 +1,116 @@
 <script setup lang="ts">
-import { ArrowRight, ArrowUpRight } from '@lucide/vue'
-import { photographyMainFormats, photographyMoreFormats } from '~/config/photography'
+import { ArrowRight } from '@lucide/vue'
+import { photographyDirections } from '~/lib/selection'
 
-/*
- * Photography Formats — the page's main information block.
- *
- * Group A: Portraits and Love Stories as two large editorial spreads (photo and copy swap sides on
- * desktop, frames of different proportions, hairline dividers; on mobile — photo, title, text, action).
- * Group B: three more formats as a compact text list without photos, deliberately quieter than group A.
- * Every action picks the format as the direction of the shoot and scrolls to the packages.
- */
-
-const pad = (n: number) => String(n).padStart(2, '0')
 const { selectDirection } = usePhotographyOrder()
 
-const main = photographyMainFormats.map((format, index) => ({
-  ...format,
-  index: pad(index + 1),
-  reversed: index % 2 === 1,
-}))
+const locations = [
+  { id: 'studio', title: 'В студии', description: 'Интерьер или нейтральный фон. Условия аренды обсуждаем при выборе студии.' },
+  { id: 'outdoor', title: 'На улице', description: 'Городская прогулка или съёмка на природе. Место подбираем под вашу идею.' },
+]
+const projects = [
+  { id: 'custom-projects', title: 'Индивидуальные проекты', description: 'Обсудим задачу, концепцию и место съёмки.', to: '#custom-request' },
+  { id: 'school', title: 'Школьная съёмка', description: 'Портреты, общие фотографии класса и кадры для выпускного альбома.', to: '#school-example' },
+]
 
-const more = photographyMoreFormats.map((format, index) => ({
-  ...format,
-  index: pad(main.length + index + 1),
-}))
+const examplesImage = {
+  src: '/images/pages/home/sections/momento-memories.webp',
+  alt: 'Коллаж из семейных фотографий, портрета пары и кадров с праздника',
+  width: 1536,
+  height: 1024,
+}
+
+const schoolImage = {
+  src: '/images/pages/home/sections/graduation-memories.webp',
+  alt: 'Развороты выпускных альбомов с портретами и общим снимком класса',
+  width: 1536,
+  height: 1024,
+}
 </script>
 
 <template>
   <section id="formats" class="section-y bg-surface" aria-labelledby="formats-title">
     <div class="container-page">
-      <div class="grid gap-6 border-b border-border pb-10 md:pb-14 lg:grid-cols-12 lg:items-end lg:gap-8">
-        <div class="lg:col-span-7">
-          <p v-reveal class="eyebrow">02 / Photography Formats</p>
-          <h2 id="formats-title" v-reveal="60" class="mt-5 font-display text-h2">Форматы съёмки</h2>
-        </div>
-        <p v-reveal="120" class="max-w-md text-[0.9375rem] leading-relaxed text-muted lg:col-span-5 lg:justify-self-end">
-          От индивидуальных портретов до историй о двоих. Подбираем подход к каждой съёмке, сохраняя естественность,
-          характер и атмосферу момента.
-        </p>
-      </div>
-
-      <!-- ---------- Group A: main directions ---------- -->
-      <article
-        v-for="format in main"
-        :key="format.id"
-        class="grid gap-8 border-b border-border py-12 md:py-16 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-20"
-        :aria-labelledby="`format-${format.id}`"
-      >
-        <!-- Photo first in the DOM → first on mobile. -->
-        <ClipReveal
-          class="lg:row-start-1"
-          :class="format.reversed ? 'lg:col-span-7 lg:col-start-6' : 'lg:col-span-6 lg:col-start-1'"
-        >
-          <figure class="group">
-            <PhotographyFrame
-              :image="format.image"
-              :ratio="format.ratio"
-              :index="format.index"
-              :sizes="format.reversed ? '720px lg:700px' : '720px lg:600px'"
-              zoom-on-hover
-            />
-          </figure>
-        </ClipReveal>
-
-        <div
-          v-reveal="80"
-          class="flex flex-col lg:row-start-1 lg:pb-2"
-          :class="format.reversed ? 'lg:col-span-4 lg:col-start-1' : 'lg:col-span-5 lg:col-start-8'"
-        >
-          <span class="font-display text-[clamp(3.5rem,2.6rem+3.5vw,6rem)] leading-none text-text/15 italic" aria-hidden="true">
-            {{ format.index }}
-          </span>
-          <h3 :id="`format-${format.id}`" class="mt-3 font-display text-[clamp(2.5rem,1.9rem+2.6vw,4rem)] leading-none">
-            {{ format.title }}
-          </h3>
-          <p class="eyebrow mt-5">{{ format.label }}</p>
-          <span class="mt-6 h-px w-14 bg-text" aria-hidden="true" />
-          <p class="mt-6 max-w-sm font-display text-[1.5rem] leading-snug italic md:text-[1.75rem]">
-            {{ format.description }}
-          </p>
-          <NuxtLink
-            to="#pricing"
-            class="group/link mt-8 inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-accent underline-offset-[6px] hover:underline"
-            @click="selectDirection(format.id)"
-          >
-            Выбрать это направление
-            <ArrowRight
-              class="size-4 transition-transform duration-(--motion-normal) ease-standard group-hover/link:translate-x-0.5"
-              :stroke-width="2"
-              aria-hidden="true"
-            />
-          </NuxtLink>
-        </div>
-      </article>
-
-      <!-- ---------- Group B: more formats, compact list ---------- -->
-      <div class="pt-12 md:pt-16">
-        <p v-reveal class="eyebrow">Также снимаем</p>
-        <ul class="mt-6 grid md:grid-cols-3 md:gap-8">
-          <li v-for="(format, i) in more" :key="format.id" v-reveal="i * 90" class="border-t border-border md:border-t-0">
-            <NuxtLink
-              to="#pricing"
-            class="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] gap-x-3 py-6 md:block md:border-l md:border-border md:py-1 md:pl-6"
-              :aria-label="`${format.title} — выбрать направление съёмки`"
-              @click="selectDirection(format.id)"
-            >
-              <span class="pt-0.5 font-display text-lg text-muted italic md:block" aria-hidden="true">{{ format.index }}</span>
-              <span class="flex flex-col gap-1.5 md:mt-3">
-                <span class="font-display text-[1.625rem] leading-tight transition-colors duration-(--motion-fast) group-hover:text-accent">
-                  {{ format.title }}
+      <SectionHeading title="Форматы съёмки" heading-id="formats-title" />
+      <div class="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-6">
+        <div class="flex flex-col">
+          <h3 class="mb-4 text-sm font-semibold text-service-accent">Место съёмки</h3>
+          <ul class="grid flex-1 gap-3 sm:grid-cols-2">
+            <li v-for="format in locations" :id="format.id" :key="format.id">
+              <NuxtLink
+                to="#pricing"
+                class="group flex h-full flex-col gap-3 rounded-card border border-border bg-service-bg p-5 motion-safe:transition-colors hover:border-service-accent"
+              >
+                <h4 class="font-display text-h3">{{ format.title }}</h4>
+                <p class="text-sm text-muted">{{ format.description }}</p>
+                <span class="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold text-accent group-hover:underline">
+                  Смотреть тарифы <ArrowRight class="size-4" aria-hidden="true" />
                 </span>
-                <span class="text-[0.9375rem] leading-relaxed text-muted">{{ format.description }}</span>
-              </span>
-              <ArrowUpRight
-                class="mt-1.5 size-5 text-muted transition-[translate,color] duration-(--motion-normal) ease-standard group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent md:mt-4"
-                :stroke-width="1.5"
-                aria-hidden="true"
-              />
-            </NuxtLink>
-          </li>
-        </ul>
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
+        <div class="flex flex-col">
+          <h3 class="mb-4 text-sm font-semibold text-service-accent">Проекты</h3>
+          <ul class="grid flex-1 gap-3 sm:grid-cols-2">
+            <li v-for="format in projects" :id="format.id" :key="format.id">
+              <NuxtLink
+                :to="format.to"
+                class="group flex h-full flex-col gap-3 rounded-card border border-border bg-service-bg p-5 motion-safe:transition-colors hover:border-service-accent"
+              >
+                <h4 class="font-display text-h3">{{ format.title }}</h4>
+                <p class="text-sm text-muted">{{ format.description }}</p>
+                <span class="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold text-accent group-hover:underline">
+                  {{ format.id === 'school' ? 'Подробнее о съёмке' : 'Условия и заявка' }}
+                  <ArrowRight class="size-4" aria-hidden="true" />
+                </span>
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section id="examples" class="section-y bg-service-bg" aria-labelledby="examples-title">
+    <div class="container-page">
+      <SectionHeading title="Виды съёмки и примеры" heading-id="examples-title" />
+      <div class="mt-8 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <figure class="lg:col-span-7">
+          <PhotoFrame :image="examplesImage" sizes="360px sm:710px lg:760px" />
+          <figcaption class="mt-3 text-sm text-service-accent">Иллюстрация · семейная съёмка, история пары и праздник</figcaption>
+        </figure>
+
+        <div class="lg:col-span-5">
+          <h3 class="font-display text-h3">Что снимаем</h3>
+          <ul class="mt-4 divide-y divide-service-accent/25 border-y border-service-accent/25">
+            <li v-for="direction in photographyDirections" :key="direction.id">
+              <NuxtLink
+                to="#pricing"
+                class="group flex min-h-11 items-center justify-between gap-4 py-3 text-sm font-semibold text-accent hover:underline"
+                @click="selectDirection(direction.id)"
+              >
+                {{ direction.title }}
+                <ArrowRight class="size-4 shrink-0" aria-hidden="true" />
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <article id="school-example" class="mt-12 grid items-center gap-8 border-t border-service-accent/25 pt-10 lg:grid-cols-12 lg:gap-12" aria-labelledby="school-example-title">
+        <div class="lg:col-span-5">
+          <h3 id="school-example-title" class="font-display text-h3">Фотографии для класса</h3>
+          <p class="mt-3 max-w-sm text-muted">
+            При обсуждении школьной съёмки укажите класс, число участников и нужны ли кадры для выпускного альбома.
+          </p>
+          <BaseButton to="#custom-request" variant="text" class="mt-3">Обсудить школьную съёмку</BaseButton>
+        </div>
+        <figure class="lg:col-span-7">
+          <PhotoFrame :image="schoolImage" sizes="360px sm:710px lg:760px" class="bg-service-surface p-3 sm:p-5" />
+          <figcaption class="mt-3 text-sm text-service-accent">Иллюстрация · школьные портреты и общие кадры в альбоме</figcaption>
+        </figure>
+      </article>
     </div>
   </section>
 </template>

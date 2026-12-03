@@ -4,6 +4,12 @@ MOMENTO is a Russian-language event-services site for Novosibirsk and Berdsk. Co
 
 Follow the [MOMENTO design system](docs/MOMENTO_DESIGN_SYSTEM.md) for UI changes and the [asset architecture](docs/ASSET_ARCHITECTURE.md) for imagery and asset paths.
 
+## Design Authority
+
+- Before any UI, UX, catalog or public-content change, read the [Design Authority overview](docs/design-authority/README.md), [Design Lock](docs/design-authority/DESIGN-LOCK.md) and task-relevant authority documents. Design Authority v1.0 is owner-approved and locked. If guidance conflicts, follow the latest confirmed decision in the [Decision Log](docs/design-authority/DECISION-LOG.md).
+- Reuse existing tokens and components. Get explicit owner approval and record the decision before changing an approved design decision. Treat PENDING decisions as proposals. Keep release scope narrow and defer seasonal styling and speculative services until after launch.
+- Report changed files, deviations, targeted checks actually run and blockers. Never invent prices, claims, contacts or proof of successful delivery. Follow the [release checklist](docs/design-authority/RELEASE-CHECKLIST.md) for release.
+
 ## Architecture and data
 
 - Extend the existing Nuxt application. Pages and components live in `app/`, shared inquiry types in `shared/lead.ts` and delivery in `server/api/leads.post.ts`. Route all commercial inquiries through the shared cart, checkout and private Nitro handler.

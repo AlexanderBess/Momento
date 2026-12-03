@@ -1,32 +1,32 @@
 <script setup lang="ts">
-import type { ImageAsset } from '~/types/service'
-
-const image: ImageAsset = {
-  src: '/images/pages/home/sections/graduation-albums.webp',
-  alt: 'Открытые выпускные альбомы для школы и детского сада',
-  width: 1536,
-  height: 1024,
-}
+import { ArrowUpRight } from '@lucide/vue'
 </script>
 
 <template>
-  <section class="container-page" aria-labelledby="graduation-title">
-    <div class="home-feature home-feature--graduation">
-      <div class="home-feature__copy">
-        <p class="eyebrow text-photobooks-deep">Выпускные альбомы</p>
-        <h2 id="graduation-title" class="font-display text-h2">
-          Истории, с которых всё <em class="text-photobooks-deep">начинается</em>
-        </h2>
-        <p class="text-text-secondary">Выпускные альбомы для школ и детских садов с портретами детей и общими фотографиями.</p>
-        <BaseButton to="/services/photobooks">Подробнее <span class="sr-only">о выпускных альбомах</span></BaseButton>
-      </div>
-      <PhotoFrame
-        class="home-feature__image"
-        :image="image"
-        ratio="var(--home-feature-ratio, 3 / 2)"
-        :rounded="false"
-        sizes="400px sm:700px lg:600px xl:760px xxl:870px"
-      />
+  <section class="home-story" data-service="photobooks" aria-labelledby="graduation-title">
+    <div class="home-editorial-copy">
+      <p class="eyebrow text-accent">Выпускные альбомы</p>
+      <h2 id="graduation-title" class="font-display text-h2">
+        Истории, с которых всё <em class="text-accent">начинается</em>
+      </h2>
+      <p class="max-w-lg text-text-secondary">
+        Выпускные альбомы для школ и детских садов с портретами детей и общими фотографиями.
+      </p>
+      <NuxtLink to="/services/photobooks/graduation" class="home-text-link">
+        О выпускных альбомах <ArrowUpRight class="size-4 shrink-0" aria-hidden="true" />
+      </NuxtLink>
     </div>
+    <figure class="home-story__art">
+      <NuxtImg
+        src="/images/pages/home/sections/graduation-memories.webp"
+        alt="Раскрытые выпускные альбомы с портретами и общими фотографиями"
+        width="1536"
+        height="1024"
+        sizes="360px sm:384px md:288px xl:280px xxl:320px"
+        format="webp"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
   </section>
 </template>

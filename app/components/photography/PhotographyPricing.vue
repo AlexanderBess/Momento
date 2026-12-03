@@ -20,7 +20,9 @@ const extras = photographyExtras.filter((extra) => extra.available)
 /** «Обсудить индивидуальную съёмку»: marks the individual-terms add-on and goes to the summary. */
 function chooseCustom() {
   if (!selection.value.extras.includes('custom-terms')) toggleExtra('custom-terms')
-  document.getElementById('pricing-summary')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  const summary = document.getElementById('pricing-summary')
+  summary?.focus({ preventScroll: true })
+  summary?.scrollIntoView({ block: 'start' })
 }
 
 const priceLabel = (price: number | null) => (price === null ? 'По запросу' : formatRub(price))
@@ -54,7 +56,7 @@ const summary = computed(() => {
   <section id="pricing" class="section-y bg-surface" aria-labelledby="pricing-title">
     <div class="container-page">
       <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <SectionHeading v-reveal eyebrow="04 / Pricing" title="Выберите свой формат." heading-id="pricing-title" />
+        <SectionHeading v-reveal title="Тарифы на фотосессии" heading-id="pricing-title" />
         <p v-reveal="80" class="max-w-sm text-[0.9375rem] leading-relaxed text-muted">
           Подберём продолжительность и формат съёмки под ваши задачи.
         </p>
@@ -64,10 +66,10 @@ const summary = computed(() => {
       <ul class="mt-12 grid gap-4 md:mt-14 lg:grid-cols-3 lg:gap-5">
         <li v-for="(pkg, index) in photographyPackages" :key="pkg.id" v-reveal="index * 100">
           <article
-            class="flex h-full flex-col rounded-input border p-6 transition-[border-color,box-shadow] duration-(--motion-normal) ease-standard sm:p-7"
+            class="flex h-full flex-col rounded-card border p-6 motion-safe:transition-[background-color,border-color,box-shadow] duration-(--motion-normal) ease-standard sm:p-7"
             :class="
               selection.package === pkg.id
-                ? 'border-text shadow-[inset_0_0_0_1px_var(--color-text)]'
+                ? 'border-service-accent bg-service-bg shadow-[inset_0_0_0_1px_var(--color-service-accent)]'
                 : pkg.recommended
                   ? 'border-accent/50 bg-bg'
                   : 'border-border'
@@ -80,7 +82,7 @@ const summary = computed(() => {
                 Рекомендуем
               </span>
             </div>
-            <h3 :id="`package-${pkg.id}`" class="mt-3 font-display text-[2rem] leading-none">{{ pkg.title }}</h3>
+            <h3 :id="`package-${pkg.id}`" class="mt-3 font-display text-h3">{{ pkg.title }}</h3>
 
             <p class="mt-6 border-t border-border pt-5">
               <span class="block text-xl font-semibold tracking-[-0.01em] tabular-nums">{{ priceLabel(pkg.price) }}</span>
@@ -94,20 +96,16 @@ const summary = computed(() => {
               </li>
             </ul>
 
-            <button
-              type="button"
-              class="mt-7 inline-flex h-11 w-full items-center justify-center gap-2 rounded-button text-sm font-semibold transition-[background-color,color,box-shadow,scale] duration-(--motion-normal) ease-standard active:scale-[0.98]"
-              :class="
-                selection.package === pkg.id
-                  ? 'bg-text text-bg'
-                  : 'text-text ring-1 ring-text/25 ring-inset hover:ring-text'
-              "
+            <BaseButton
+              block
+              class="mt-7"
+              :variant="selection.package === pkg.id ? 'primary' : 'secondary'"
               :aria-pressed="selection.package === pkg.id"
               @click="selectPackage(selection.package === pkg.id ? null : pkg.id)"
             >
               <Check v-if="selection.package === pkg.id" class="size-4" :stroke-width="2" aria-hidden="true" />
-              {{ selection.package === pkg.id ? 'Пакет выбран' : 'Выбрать пакет' }}
-            </button>
+              {{ selection.package === pkg.id ? 'Тариф выбран' : 'Выбрать тариф' }}
+            </BaseButton>
           </article>
         </li>
       </ul>
@@ -156,7 +154,7 @@ const summary = computed(() => {
           </div>
         </div>
 
-        <aside id="pricing-summary" v-reveal="120" class="lg:col-span-4 lg:col-start-9" aria-labelledby="pricing-summary-title">
+        <aside id="pricing-summary" v-reveal="120" tabindex="-1" class="lg:col-span-4 lg:col-start-9" aria-labelledby="pricing-summary-title">
           <div class="rounded-input bg-bg p-6 sm:p-7">
             <h3 id="pricing-summary-title" class="eyebrow text-text">Ваш выбор</h3>
             <ul v-if="summary.length" class="mt-4 flex flex-col gap-2 text-[0.9375rem]" aria-live="polite">
@@ -173,7 +171,7 @@ const summary = computed(() => {
             </BaseButton>
             <BaseButton variant="secondary" size="lg" block class="mt-2" @click="addToSelection">
               <Plus class="size-4" :stroke-width="2" aria-hidden="true" />
-              Добавить в подборку
+              Добавить в заявку
             </BaseButton>
             <button
               v-if="inSelection"
@@ -200,17 +198,18 @@ const summary = computed(() => {
 
       <!-- ---------- Individual offer ---------- -->
       <div
+        id="custom-request"
         v-reveal
         class="mt-12 flex flex-col gap-6 border-t border-border pt-10 md:mt-14 md:flex-row md:items-center md:justify-between md:gap-10"
       >
         <div>
-          <h3 class="font-display text-h3">Не нашли подходящий формат?</h3>
+          <h3 class="font-display text-h3">Индивидуальные и школьные съёмки</h3>
           <p class="mt-2 max-w-lg text-[0.9375rem] leading-relaxed text-muted">
-            Расскажите о своей идее — мы подготовим индивидуальное предложение.
+            Рассчитаем индивидуально. Укажите детали съёмки в комментарии к заявке.
           </p>
         </div>
         <BaseButton variant="secondary" size="lg" class="w-full md:w-auto" @click="chooseCustom">
-          Обсудить индивидуальную съёмку
+          Обсудить съёмку
           <template #icon><ArrowRight class="size-4" :stroke-width="2" /></template>
         </BaseButton>
       </div>

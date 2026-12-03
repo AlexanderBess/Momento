@@ -11,9 +11,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   experimental: {
-    // Page transitions: Nuxt wraps page-changing navigations in document.startViewTransition().
-    // `true` (not 'always') → skipped under prefers-reduced-motion. Presets: plugins/page-transitions.client.ts
-    // + assets/css/transitions.css.
+    // Nuxt skips the CSS route fade when the user prefers reduced motion.
     viewTransition: true,
   },
 
@@ -41,7 +39,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'ru' },
       meta: [
         { name: 'description', content: brand.description },
-        { name: 'theme-color', content: '#F6F3ED' },
+        { name: 'theme-color', content: '#F5F1E9' },
         { name: 'format-detection', content: 'telephone=no' },
       ],
       link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],

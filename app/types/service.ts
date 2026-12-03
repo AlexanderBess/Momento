@@ -19,10 +19,9 @@ export type Service = (
 }
 
 /**
- * Visual theme of a page: picks the palette (tokens.css, [data-service]) and the page transition
- * (transitions.css). Set per page with `definePageMeta({ service: '…' })`; pages without it are neutral.
+ * Visual theme of a page. Set via `definePageMeta({ service: '…' })`.
  */
-export type ServiceTheme = 'photozones' | 'photography' | 'photobooks' | 'photobooth'
+export type ServiceTheme = 'photozones' | 'photography' | 'photobooks' | 'printing' | 'games' | 'photobooth'
 
 /** Page transition preset: the destination page's theme, or `neutral` for every other page. */
 export type TransitionPreset = ServiceTheme | 'neutral'

@@ -13,7 +13,9 @@ export type SocialNetwork = 'telegram' | 'vk' | 'whatsapp' | 'instagram' | 'max'
 export interface SocialLink {
   network: SocialNetwork
   label: string
-  url: string
+  handle: string
+  /** Leave null until the public profile has been verified. */
+  url: string | null
 }
 
 export interface BrandConfig {
@@ -45,12 +47,17 @@ export const brand: BrandConfig = {
   description: 'MOMENTO — студия персональных подарков и впечатлений в Новосибирске и Бердске.',
   region: 'Новосибирск · Бердск',
   contacts: {
-    phone: null,
+    phone: '+7 995 011-51-13',
     email: null,
     city: null,
     workingHours: null,
   },
-  socials: [],
+  socials: [
+    { network: 'telegram', label: 'Telegram', handle: '@momento_nsk', url: 'https://t.me/momento_nsk' },
+    { network: 'vk', label: 'ВКонтакте', handle: '@momento_nsk', url: 'https://vk.com/momento_nsk' },
+    { network: 'instagram', label: 'Instagram', handle: '@momento_nsk', url: 'https://www.instagram.com/momento_nsk/' },
+    { network: 'max', label: 'MAX', handle: '@momento_nsk', url: null },
+  ],
   legal: {
     companyName: null,
     inn: null,

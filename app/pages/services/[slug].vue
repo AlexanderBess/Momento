@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { findPublicService } from '~/config/services'
+import { publicServices } from '~/config/services'
 
 // Development placeholders use this route until they get their own pages.
 definePageMeta({
-  validate: (route) => findPublicService(String(route.params.slug))?.availability === 'development',
+  validate: (route) => publicServices.some((service) =>
+    service.availability === 'development' && service.href === `/services/${route.params.slug}`,
+  ),
 })
 
 const route = useRoute()
-const service = computed(() => findPublicService(String(route.params.slug))!)
+const service = computed(() => publicServices.find((service) => service.href === `/services/${route.params.slug}`)!)
 </script>
 
 <template>

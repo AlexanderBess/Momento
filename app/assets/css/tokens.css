@@ -2,29 +2,40 @@
 @theme static {
   --color-*: initial;
 
-  --color-bg: #f6f3ed;
-  --color-surface: #fcfaf7;
+  --color-bg: #f5f1e9;
+  --color-surface: #fcfaf6;
   --color-surface-muted: #ece7df;
-  --color-text: #292725;
+  --color-text: #292622;
   --color-text-secondary: #625d57;
   --color-muted: #746e67;
   --color-muted-soft: #81766d;
-  --color-border: #ddd7cf;
+  --color-border: #ddd6cb;
 
-  --color-accent: #72549a;
+  --color-accent: #715293;
   --color-accent-hover: #604383;
   --color-accent-active: #50366f;
-  --color-accent-soft: #eee7f3;
+  --color-accent-soft: #eae3f1;
+  --color-on-accent: #ffffff;
 
   --color-booth: #303e50;
   --color-booth-soft: #e9edf2;
   --color-booth-deep: #202b39;
-  --color-photography: #ad795f;
-  --color-photography-soft: #f3e8df;
-  --color-photography-deep: #80543f;
-  --color-photobooks: #62654d;
-  --color-photobooks-soft: #ecede5;
-  --color-photobooks-deep: #424633;
+  --color-photography-soft: #f1e5d8;
+  --color-photography-surface: #dec5af;
+  --color-photography: #996f55;
+  --color-photography-deep: #79533e;
+  --color-photobooks-soft: #eff0e8;
+  --color-photobooks-surface: #dde3d5;
+  --color-photobooks: #89977e;
+  --color-photobooks-deep: #596c53;
+  --color-printing-soft: #f5e7e7;
+  --color-printing-surface: #e7c9c7;
+  --color-printing: #b7787b;
+  --color-printing-deep: #8d4b50;
+  --color-games-soft: #e5eaf2;
+  --color-games-surface: #bcc9de;
+  --color-games: #617fa7;
+  --color-games-deep: #30486d;
   --color-events: #783f4b;
   --color-events-soft: #f3e7ea;
   --color-events-deep: #542b35;
@@ -42,6 +53,7 @@
   --color-service-bg: var(--color-bg);
   --color-service-surface: var(--color-surface-muted);
   --color-service-accent: var(--color-muted-soft);
+  --color-service-decoration: var(--color-border);
   --color-service-text: var(--color-text);
 
   --color-white: #ffffff;
@@ -51,18 +63,18 @@
   --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-serif: 'Noto Serif Display', Georgia, 'Times New Roman', serif;
 
-  --text-display: clamp(2.375rem, 1.7rem + 3.5vw, 4.5rem);
+  --text-display: var(--display-size);
   --text-display--line-height: 1.05;
   --text-display--letter-spacing: -0.025em;
 
-  --text-h2: clamp(2rem, 1.5rem + 2.15vw, 3.5rem);
+  --text-h2: var(--heading-size);
   --text-h2--line-height: 1.08;
   --text-h2--letter-spacing: -0.02em;
 
-  --text-h3: clamp(1.5rem, 1.35rem + 0.8vw, 2rem);
+  --text-h3: var(--subheading-size);
   --text-h3--line-height: 1.15;
 
-  --text-lead: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
+  --text-lead: var(--body-size);
   --text-lead--line-height: 1.6;
 
   --text-eyebrow: 0.75rem;
@@ -71,9 +83,9 @@
 
   --container-content: 90rem;
   --radius-xs: 0.25rem;
-  --radius-button: 0.5rem;
+  --radius-button: 0.375rem;
   --radius-input: 0.5rem;
-  --radius-card: 0.75rem;
+  --radius-card: 0.5rem;
   --radius-modal: 1.25rem;
 
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -86,12 +98,23 @@
 }
 
 :root {
+  --motion-button: 150ms;
   --motion-fast: 180ms;
-  --motion-normal: 220ms;
-  --motion-slow: 500ms;
+  --motion-normal: 200ms;
+  --motion-card: 300ms;
+  --motion-slow: 400ms;
 
   --gutter: 1.25rem;
+  --grid-columns: 4;
+  --grid-gutter: 1rem;
+  --section-spacing: clamp(3rem, 2.5rem + 2vw, 4rem);
+  --story-overflow: clamp(0.5rem, 2vw, 1rem);
   --header-height: 4rem;
+  --button-height: 3rem;
+  --display-size: clamp(2.375rem, 1.9rem + 2.1vw, 2.875rem);
+  --heading-size: clamp(1.75rem, 1.45rem + 1.35vw, 2.125rem);
+  --subheading-size: clamp(1.375rem, 1.28rem + 0.45vw, 1.625rem);
+  --body-size: 1rem;
 
   --shadow-soft: 0 1px 2px rgb(41 39 36 / 0.04), 0 8px 24px -12px rgb(41 39 36 / 0.12);
   --shadow-raised: 0 2px 4px rgb(41 39 36 / 0.05), 0 18px 40px -20px rgb(41 39 36 / 0.22);
@@ -111,16 +134,30 @@
 
 [data-service='photography'] {
   --color-service-bg: var(--color-photography-soft);
-  --color-service-surface: var(--color-photography-soft);
-  --color-service-accent: var(--color-photography);
-  --color-service-text: var(--color-photography-deep);
+  --color-service-surface: var(--color-photography-surface);
+  --color-service-decoration: var(--color-photography);
+  --color-service-accent: var(--color-photography-deep);
 }
 
 [data-service='photobooks'] {
   --color-service-bg: var(--color-photobooks-soft);
-  --color-service-surface: var(--color-photobooks-soft);
-  --color-service-accent: var(--color-photobooks);
-  --color-service-text: var(--color-photobooks-deep);
+  --color-service-surface: var(--color-photobooks-surface);
+  --color-service-decoration: var(--color-photobooks);
+  --color-service-accent: var(--color-photobooks-deep);
+}
+
+[data-service='printing'] {
+  --color-service-bg: var(--color-printing-soft);
+  --color-service-surface: var(--color-printing-surface);
+  --color-service-decoration: var(--color-printing);
+  --color-service-accent: var(--color-printing-deep);
+}
+
+[data-service='games'] {
+  --color-service-bg: var(--color-games-soft);
+  --color-service-surface: var(--color-games-surface);
+  --color-service-decoration: var(--color-games);
+  --color-service-accent: var(--color-games-deep);
 }
 
 [data-service='photobooth'] {
@@ -137,20 +174,35 @@
 @media (min-width: 768px) {
   :root {
     --gutter: 2rem;
-    --header-height: 4.5rem;
+    --grid-columns: 8;
+    --grid-gutter: 1.25rem;
+    --section-spacing: 4.5rem;
+    --display-size: 3.5rem;
+    --heading-size: 2.375rem;
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   :root {
-    --gutter: 4rem;
+    --gutter: clamp(3rem, 5vw, 5rem);
+    --grid-columns: 12;
+    --grid-gutter: 1.5rem;
+    --section-spacing: clamp(5rem, 7.5vw, 7rem);
+    --story-overflow: clamp(1rem, 2vw, 2.5rem);
+    --header-height: 4.75rem;
+    --display-size: clamp(4rem, 5.8vw, 5.5rem);
+    --heading-size: clamp(2.5rem, 3.6vw, 3.25rem);
+    --subheading-size: clamp(1.5rem, 2vw, 1.875rem);
+    --body-size: clamp(1rem, 1.2vw, 1.0625rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --motion-button: 1ms;
     --motion-fast: 1ms;
     --motion-normal: 1ms;
+    --motion-card: 1ms;
     --motion-slow: 1ms;
   }
 }

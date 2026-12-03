@@ -1,0 +1,146 @@
+{
+  "version": "1.0",
+  "status": "approved",
+  "brand": {
+    "background": "#F5F1E9",
+    "surface": "#FCFAF6",
+    "text": "#292622",
+    "primary": "#715293",
+    "primarySoft": "#EAE3F1",
+    "border": "#DDD6CB",
+    "onPrimary": "#FFFFFF"
+  },
+  "serviceThemes": {
+    "photography": {
+      "name": "Warm Memories",
+      "status": "approved",
+      "background": "#F1E5D8",
+      "surface": "#DEC5AF",
+      "decorative": "#996F55",
+      "accent": "#79533E"
+    },
+    "photobooks": {
+      "name": "Timeless Stories",
+      "status": "approved",
+      "background": "#EFF0E8",
+      "surface": "#DDE3D5",
+      "decorative": "#89977E",
+      "accent": "#596C53"
+    },
+    "printing": {
+      "name": "Rose Atelier",
+      "status": "approved",
+      "background": "#F5E7E7",
+      "surface": "#E7C9C7",
+      "decorative": "#B7787B",
+      "accent": "#8D4B50"
+    },
+    "games": {
+      "name": "Midnight Stories",
+      "status": "approved",
+      "background": "#E5EAF2",
+      "surface": "#BCC9DE",
+      "decorative": "#617FA7",
+      "accent": "#30486D"
+    }
+  },
+  "typography": {
+    "heading": "Noto Serif Display",
+    "body": "Manrope",
+    "desktop": {
+      "h1": [
+        64,
+        88
+      ],
+      "h2": [
+        40,
+        52
+      ],
+      "h3": [
+        24,
+        30
+      ],
+      "body": [
+        16,
+        17
+      ],
+      "nav": 14,
+      "button": [
+        14,
+        15
+      ],
+      "eyebrow": [
+        11,
+        12
+      ]
+    },
+    "mobile": {
+      "h1": [
+        38,
+        46
+      ],
+      "h2": [
+        28,
+        34
+      ],
+      "h3": [
+        22,
+        26
+      ],
+      "body": 16,
+      "nav": 16,
+      "button": 15,
+      "eyebrow": [
+        11,
+        12
+      ]
+    }
+  },
+  "layout": {
+    "maxContentWidth": 1440,
+    "desktopColumns": 12,
+    "mobileColumns": 4,
+    "desktopGutter": 24,
+    "mobileGutter": 16,
+    "desktopPadding": [
+      48,
+      80
+    ],
+    "mobilePadding": 20,
+    "desktopSectionSpacing": [
+      80,
+      112
+    ],
+    "mobileSectionSpacing": [
+      48,
+      64
+    ],
+    "buttonRadius": 6,
+    "cardRadius": 8,
+    "buttonHeight": 48,
+    "desktopHeaderHeight": 76,
+    "mobileHeaderHeight": 64,
+    "minTouchTarget": 44,
+    "desktopOverflow": [
+      16,
+      40
+    ],
+    "mobileOverflow": [
+      8,
+      16
+    ]
+  },
+  "motionMs": {
+    "button": 150,
+    "card": 300,
+    "link": 180,
+    "menu": 180,
+    "feedback": 200,
+    "section": 400,
+    "route": 180
+  },
+  "seasonal": {
+    "enabled": false,
+    "release": "post-launch"
+  }
+}

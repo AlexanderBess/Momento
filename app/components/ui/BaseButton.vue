@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { NuxtLink } from '#components'
+import { ArrowRight } from '@lucide/vue'
 
-type Variant = 'primary' | 'secondary' | 'ghost'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'text'
 type Size = 'md' | 'lg'
 
 const props = withDefaults(
@@ -19,23 +20,24 @@ const props = withDefaults(
 )
 
 const variantClass: Record<Variant, string> = {
-  primary: 'bg-accent text-white hover:bg-accent-hover active:bg-accent-active',
-  secondary: 'bg-transparent text-text ring-1 ring-inset ring-border hover:bg-accent-soft',
+  primary: 'bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-active',
+  secondary: 'bg-transparent text-accent ring-1 ring-inset ring-accent hover:bg-accent-soft',
   ghost: 'bg-transparent text-text hover:bg-text/5',
+  text: 'text-accent underline-offset-4 hover:text-accent-hover hover:underline',
 }
 
 const sizeClass: Record<Size, string> = {
-  md: 'min-h-12 px-6 text-sm',
-  lg: 'min-h-14 px-8 text-[0.9375rem]',
+  md: 'min-h-(--button-height) px-6 text-sm',
+  lg: 'min-h-(--button-height) px-8 text-[0.9375rem]',
 }
 
 const classes = computed(() => [
   'group/button inline-flex shrink-0 select-none items-center justify-center gap-2 rounded-button font-semibold tracking-[0.01em]',
-  'transition-[background-color,color,box-shadow,translate,scale] duration-(--motion-normal) ease-standard',
+  'transition-[background-color,color,translate,scale] duration-(--motion-button) ease-standard',
   // Microinteraction: 1px lift on hover (pointer devices only), gentle press on tap/click.
   'motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50',
   variantClass[props.variant],
-  sizeClass[props.size],
+  props.variant === 'text' ? 'min-h-11 text-sm' : sizeClass[props.size],
   props.block && 'w-full',
 ])
 </script>
@@ -44,21 +46,21 @@ const classes = computed(() => [
   <NuxtLink v-if="to && !disabled" :to="to" :class="classes">
     <slot />
     <span
-      v-if="$slots.icon"
-      class="inline-flex transition-transform duration-(--motion-normal) ease-standard group-hover/button:translate-x-0.5"
+      v-if="$slots.icon || variant === 'text'"
+      class="inline-flex motion-safe:transition-transform motion-safe:duration-(--motion-fast) ease-standard motion-safe:group-hover/button:translate-x-1"
       aria-hidden="true"
     >
-      <slot name="icon" />
+      <slot name="icon"><ArrowRight class="size-4" /></slot>
     </span>
   </NuxtLink>
   <button v-else :type="type" :disabled="disabled" :class="classes">
     <slot />
     <span
-      v-if="$slots.icon"
-      class="inline-flex transition-transform duration-(--motion-normal) ease-standard group-hover/button:translate-x-0.5"
+      v-if="$slots.icon || variant === 'text'"
+      class="inline-flex motion-safe:transition-transform motion-safe:duration-(--motion-fast) ease-standard motion-safe:group-hover/button:translate-x-1"
       aria-hidden="true"
     >
-      <slot name="icon" />
+      <slot name="icon"><ArrowRight class="size-4" /></slot>
     </span>
   </button>
 </template>

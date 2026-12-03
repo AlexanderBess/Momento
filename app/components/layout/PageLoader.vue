@@ -20,7 +20,7 @@ const service = computed(() => (target.value === 'neutral' ? undefined : target.
     :data-service="service"
     aria-hidden="true"
   >
-    <div class="page-loader-bar h-full origin-left bg-accent" :style="{ transform: `scaleX(${progress / 100})` }" />
+    <div class="page-loader-bar h-full origin-left bg-(--color-service-accent)" :style="{ transform: `scaleX(${progress / 100})` }" />
   </div>
 </template>
 
@@ -37,6 +37,6 @@ const service = computed(() => (target.value === 'neutral' ? undefined : target.
 }
 
 .page-loader-bar {
-  transition: transform 200ms linear;
+  transition: transform var(--motion-normal) linear;
 }
 </style>

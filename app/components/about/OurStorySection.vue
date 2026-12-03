@@ -36,7 +36,7 @@ const storyDetailImage: ImageAsset = {
           </ClipReveal>
 
           <div
-            class="absolute -bottom-8 -right-2 w-[38%] rotate-2 border border-border/60 bg-surface p-2 shadow-(--shadow-raised) md:-right-8 md:bottom-8 md:w-[34%]"
+            class="absolute -bottom-8 -end-(--story-overflow) w-[38%] rotate-2 border border-border/60 bg-surface p-2 shadow-(--shadow-raised) md:bottom-8 md:w-[34%]"
             aria-hidden="true"
           >
             <PhotoFrame

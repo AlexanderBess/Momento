@@ -42,17 +42,17 @@ export const services: Service[] = [
   {
     slug: 'photo-gifts',
     availability: 'development',
-    title: 'Фотоподарки',
-    summary: 'Подарки с вашими фотографиями.',
+    title: 'Фотопечать',
+    summary: 'Фотоотпечатки, фотомагниты и фотокалендари.',
     href: '/services/photo-gifts',
     image: { src: null, alt: '', width: 1200, height: 1500 },
   },
   {
     slug: 'personal-adventures',
     availability: 'development',
-    title: 'Персональные приключения',
-    summary: 'Впечатления для близких.',
-    href: '/services/personal-adventures',
+    title: 'Персональные игры',
+    summary: 'Браузерные игры, в которых ваши близкие становятся главными героями.',
+    href: '/services/personal-games',
     image: { src: null, alt: '', width: 1200, height: 1500 },
   },
 ]
@@ -75,6 +75,8 @@ export const serviceCardImages: Partial<Record<ServiceSlug, ImageAsset>> = {
   booth: { src: '/images/shared/services/ai-photobooth.webp', alt: 'Белая AI-фотобудка на тёмно-синем фоне', width: 1254, height: 1254 },
   photography: { src: '/images/shared/services/photography.webp', alt: 'Фотоаппарат с портретом на дисплее', width: 1254, height: 1254 },
   photobooks: { src: '/images/shared/services/photobooks.webp', alt: 'Открытая фотокнига и стопка книг', width: 1086, height: 1448 },
+  'photo-gifts': { src: '/images/shared/services/printing.webp', alt: 'Композиция из печатных фотоподарков', width: 1448, height: 1086 },
+  'personal-adventures': { src: '/images/shared/services/personal-games.webp', alt: 'Иллюстрация персональной игры на экране', width: 1448, height: 1086 },
 }
 
 export function findService(slug: string): Service | undefined {

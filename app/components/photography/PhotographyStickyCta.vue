@@ -40,30 +40,30 @@ const visible = computed(() => !heroVisible.value && !pricingVisible.value && !c
       v-if="visible"
       class="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-end px-(--gutter) pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden"
     >
-      <NuxtLink
+      <BaseButton
         to="#pricing"
-        class="pointer-events-auto inline-flex h-12 items-center gap-2 rounded-full bg-text pr-4 pl-5 text-sm font-semibold text-bg shadow-[0_12px_32px_-12px_rgb(41_39_36/0.55)] transition-[scale] duration-(--motion-normal) active:scale-[0.97]"
+        class="pointer-events-auto shadow-[0_12px_32px_-12px_rgb(41_39_36/0.55)]"
       >
-        Подобрать съёмку
-        <span class="inline-flex size-7 items-center justify-center rounded-full bg-accent" aria-hidden="true">
-          <ArrowRight class="size-3.5" :stroke-width="2.25" />
-        </span>
-      </NuxtLink>
+        Смотреть тарифы
+        <template #icon><ArrowRight class="size-4" /></template>
+      </BaseButton>
     </div>
   </Transition>
 </template>
 
 <style scoped>
-.sticky-cta-enter-active,
-.sticky-cta-leave-active {
-  transition:
-    transform var(--motion-slow) var(--ease-enter),
-    opacity var(--motion-normal) var(--ease-standard);
-}
+@media (prefers-reduced-motion: no-preference) {
+  .sticky-cta-enter-active,
+  .sticky-cta-leave-active {
+    transition:
+      transform var(--motion-slow) var(--ease-enter),
+      opacity var(--motion-normal) var(--ease-standard);
+  }
 
-.sticky-cta-enter-from,
-.sticky-cta-leave-to {
-  opacity: 0;
-  transform: translateY(1rem);
+  .sticky-cta-enter-from,
+  .sticky-cta-leave-to {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
 }
 </style>

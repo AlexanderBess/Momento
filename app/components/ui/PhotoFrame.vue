@@ -54,7 +54,7 @@ const aspectRatio = computed(() =>
       class="size-full object-cover"
       :class="
         zoomOnHover &&
-        'transition-transform duration-(--motion-slow) ease-standard will-change-transform group-hover:scale-[1.03]'
+        'motion-safe:transition-transform motion-safe:duration-(--motion-card) ease-standard motion-safe:group-hover:scale-[1.03]'
       "
     />
     <div
@@ -64,7 +64,7 @@ const aspectRatio = computed(() =>
       class="@container absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-br p-6 text-center"
       :class="[
         tone === 'dark' ? 'from-(--placeholder-dark-from) via-(--placeholder-dark-via) to-accent/45' : 'from-surface-muted via-bg to-accent-soft/60',
-        zoomOnHover && 'transition-transform duration-(--motion-slow) ease-standard group-hover:scale-[1.03]',
+        zoomOnHover && 'motion-safe:transition-transform motion-safe:duration-(--motion-card) ease-standard motion-safe:group-hover:scale-[1.03]',
       ]"
     >
       <ImageIcon

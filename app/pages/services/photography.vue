@@ -4,9 +4,9 @@ import { brand } from '~/config/brand'
 definePageMeta({ service: 'photography' })
 
 // Bespoke page for the photography service — takes precedence over services/[slug].vue.
-const title = 'Фотосъёмка в Новосибирске — портреты, Love Story, мероприятия'
+const title = 'Фотосессии в Новосибирске — студия, улица и школьная съёмка'
 const description =
-  'Портретная съёмка, Love Story, семейные фотосессии и репортаж мероприятий. Пакеты, дополнительные услуги и онлайн-галерея готовых фотографий.'
+  'Фотосессии в студии и на улице, индивидуальные проекты и школьные съёмки. Выберите тариф или обсудите свою идею с MOMENTO.'
 
 const canonical = `${useRequestURL().origin}/services/photography`
 
@@ -34,9 +34,9 @@ onBeforeUnmount(reset)
   <div>
     <PhotographyHero />
     <PhotographyFormats />
-    <PhotographyProcess />
     <PhotographyPricing />
     <PhotographyExtras />
+    <PhotographyProcess />
     <PhotographerIntroduction />
     <PhotographyFaq />
     <PhotographyCta />

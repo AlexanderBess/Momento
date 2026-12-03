@@ -4,56 +4,21 @@ import type { NavItem } from '~/types/navigation'
 
 /**
  * Desktop header dropdown (disclosure pattern: a button that shows a list of links).
- * Opens on mouse hover or click. Hover closes on mouse leave unless focus is inside.
- * Outside clicks, Escape, focus leaving and route changes close either mode.
+ * The category link remains independently navigable. Outside clicks, Escape,
+ * focus leaving and route changes close the disclosure.
  * Arrow keys / Home / End move between links.
  */
 const props = defineProps<{ item: NavItem }>()
 
-const CLOSE_DELAY = 180
-
 const open = ref(false)
-// Opened by hover → the first click "pins" it instead of toggling it straight back closed.
-const openedByHover = ref(false)
 
 const root = useTemplateRef<HTMLDivElement>('root')
 const trigger = useTemplateRef<HTMLButtonElement>('trigger')
 const panelId = useId()
 
-let closeTimer: ReturnType<typeof setTimeout> | undefined
-const cancelClose = () => clearTimeout(closeTimer)
-
-function show({ viaHover = false } = {}) {
-  cancelClose()
-  if (!open.value) openedByHover.value = viaHover
-  open.value = true
-}
-
 function hide({ restoreFocus = false } = {}) {
-  cancelClose()
   open.value = false
-  openedByHover.value = false
   if (restoreFocus) trigger.value?.focus()
-}
-
-// Hover only for real mice: on touch, pointerenter + click would open and instantly close.
-function onPointerEnter(event: PointerEvent) {
-  if (event.pointerType === 'mouse') show({ viaHover: true })
-  else cancelClose()
-}
-
-function onPointerLeave(event: PointerEvent) {
-  if (event.pointerType !== 'mouse' || !openedByHover.value) return
-  cancelClose()
-  closeTimer = setTimeout(() => {
-    if (!root.value?.contains(document.activeElement)) hide()
-  }, CLOSE_DELAY)
-}
-
-function onTriggerClick() {
-  if (open.value && openedByHover.value) openedByHover.value = false
-  else if (open.value) hide()
-  else show()
 }
 
 function links(): HTMLAnchorElement[] {
@@ -61,7 +26,7 @@ function links(): HTMLAnchorElement[] {
 }
 
 async function focusLink(index: number) {
-  if (!open.value) show()
+  open.value = true
   await nextTick()
   const list = links()
   if (!list.length) return
@@ -127,11 +92,9 @@ watch(
   () => hide(),
 )
 
-// The section trigger reads as current on any of its child pages.
-const sectionActive = computed(() => props.item.children?.some((child) => child.to === route.path))
+const sectionActive = computed(() => route.path === props.item.to || route.path.startsWith(`${props.item.to}/`))
 
 onBeforeUnmount(() => {
-  cancelClose()
   document.removeEventListener('pointerdown', onDocumentPointerDown)
   document.removeEventListener('keydown', onKeydown)
 })
@@ -140,24 +103,30 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="root"
-    class="relative"
-    @pointerenter="onPointerEnter"
-    @pointerleave="onPointerLeave"
+    class="relative flex items-center"
     @focusout="onFocusOut"
   >
+    <NuxtLink
+      :to="item.to"
+      class="inline-flex min-h-11 items-center whitespace-nowrap rounded-button py-2 ps-2 text-sm font-semibold transition-colors duration-(--motion-fast) hover:text-accent"
+      :class="sectionActive ? 'text-accent' : 'text-text-secondary'"
+      @click="hide()"
+    >
+      {{ item.label }}
+    </NuxtLink>
     <button
       ref="trigger"
       type="button"
-      class="inline-flex min-h-11 items-center gap-2 rounded-button border border-border px-3.5 text-sm font-semibold transition-colors duration-(--motion-fast) hover:bg-accent-soft hover:text-accent"
+      class="inline-flex size-11 items-center justify-center rounded-button transition-colors duration-(--motion-fast) hover:bg-accent-soft hover:text-accent"
       :class="open || sectionActive ? 'text-accent' : 'text-text-secondary'"
       :aria-expanded="open"
       :aria-controls="panelId"
-      @click="onTriggerClick"
+      :aria-label="`Разделы категории «${item.label}»`"
+      @click="open = !open"
       @keydown="onTriggerKeydown"
     >
-      {{ item.label }}
       <ChevronDown
-        class="size-3.5 text-muted-soft transition-transform duration-(--motion-normal) ease-standard"
+        class="size-3.5 motion-safe:transition-transform motion-safe:duration-(--motion-fast) ease-standard"
         :class="open && 'rotate-180'"
         :stroke-width="1.75"
         aria-hidden="true"
@@ -165,13 +134,12 @@ onBeforeUnmount(() => {
     </button>
 
     <Transition
-      enter-active-class="transition-[opacity,translate] duration-(--motion-normal) ease-enter"
+      enter-active-class="transition-[opacity,translate] duration-(--motion-fast) ease-enter"
       leave-active-class="transition-[opacity,translate] duration-(--motion-fast) ease-standard"
       enter-from-class="opacity-0 -translate-y-1"
       leave-to-class="opacity-0 -translate-y-1"
     >
-      <!-- pt-2 is an invisible hover bridge between the trigger and the card. -->
-      <div v-show="open" :id="panelId" :inert="!open" class="absolute top-full -left-2 w-[22rem] pt-2" @keydown="onPanelKeydown">
+      <div v-show="open" :id="panelId" :inert="!open" class="absolute top-full left-0 w-64 pt-2 motion-reduce:translate-y-0" @keydown="onPanelKeydown">
         <div class="rounded-card border border-border/70 bg-surface p-2 shadow-soft">
           <ul>
             <li v-for="child in item.children" :key="child.to">

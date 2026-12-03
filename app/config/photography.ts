@@ -4,7 +4,7 @@ import type { ImageAsset, ServiceSlug } from '~/types/service'
  * Content of the photography page (/services/photography).
  *
  * Rules for this file:
- * - Only real MOMENTO photos go into the images here — never stock or demo pictures presented as our work.
+ * - Real MOMENTO photos require permission. Editorial illustrations must be explicitly labelled.
  * - Prices, photo counts and delivery terms stay `null` until the owner confirms them. `null` values
  *   are not rendered as numbers: the UI says that the value is agreed individually.
  * - The photographer's name and texts are placeholders for the owner to replace; no reviews,
@@ -19,7 +19,7 @@ export const photographyHero = {
   /** Main hero photo: a vertical portrait or a Love Story frame, ~4:5. */
   image: { src: null, alt: 'Портрет из авторской съёмки MOMENTO', width: 1600, height: 2000 } as ImageAsset,
   /** Small editorial caption under the photo. Keep it true to the actual image. */
-  caption: 'Portrait session',
+  caption: 'Портретная съёмка',
 }
 
 /* ---------- Photography formats ---------- */
@@ -43,7 +43,7 @@ export interface PhotographyMainFormat {
 export const photographyMainFormats: PhotographyMainFormat[] = [
   {
     id: 'portraits',
-    title: 'Portraits',
+    title: 'Портреты',
     label: 'Индивидуальные и художественные портреты',
     description: 'Свет, характер и настроение человека в кадре.',
     image: { src: null, alt: 'Художественный портрет в мягком свете', width: 1600, height: 2000 },
@@ -51,7 +51,7 @@ export const photographyMainFormats: PhotographyMainFormat[] = [
   },
   {
     id: 'love-stories',
-    title: 'Love Stories',
+    title: 'Съёмка для пары',
     label: 'Романтические съёмки пар',
     description: 'Истории двоих, наполненные эмоциями и настоящими моментами.',
     image: { src: null, alt: 'Пара на прогулке — кадр из Love Story', width: 2000, height: 1500 },
@@ -70,19 +70,19 @@ export interface PhotographyMoreFormat {
 export const photographyMoreFormats: PhotographyMoreFormat[] = [
   {
     id: 'family',
-    title: 'Family Photography',
+    title: 'Семейные фотосессии',
     label: 'Семейная съёмка',
     description: 'Семейные фотосессии, прогулки и важные моменты вашей семьи.',
   },
   {
     id: 'events',
-    title: 'Event Photography',
+    title: 'Репортаж',
     label: 'Съёмка мероприятий',
     description: 'Свадьбы, дни рождения, юбилеи и другие мероприятия.',
   },
   {
     id: 'business',
-    title: 'Business & Brands',
+    title: 'Съёмка для брендов',
     label: 'Бизнес и бренды',
     description: 'Деловые портреты, корпоративные мероприятия и визуальный контент для брендов.',
   },
@@ -212,7 +212,7 @@ export interface PhotographyCrossSell {
 export const photographyCrossSell: PhotographyCrossSell[] = [
   {
     service: 'photobooks',
-    title: 'Photo Books',
+    title: 'Фотокниги',
     description: 'Печатные фотокниги, которые сохранят ваши истории не только в цифровом формате.',
   },
   {
@@ -246,9 +246,9 @@ export const photographer: Photographer = {
   role: 'Фотограф MOMENTO',
   photo: { src: null, alt: 'Фотограф MOMENTO', width: 1200, height: 1500 },
   approach:
-    'Мне важно, чтобы на фотографиях вы узнавали себя: живые эмоции, естественный свет и детали, из которых складывается атмосфера дня.',
+    'Живые эмоции, естественный свет и детали, из которых складывается атмосфера дня.',
   collaboration:
-    'Перед съёмкой мы созваниваемся и обсуждаем идею, место и настроение. Во время съёмки я подскажу, как встать и куда смотреть, — но не буду превращать день в постановку.',
+    'Перед съёмкой обсуждаем идею, место и настроение. Во время съёмки фотограф подскажет, как встать и куда смотреть.',
 }
 
 /* ---------- FAQ ---------- */

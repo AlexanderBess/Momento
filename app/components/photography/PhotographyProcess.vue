@@ -27,8 +27,7 @@ onMounted(() => {
     <div class="container-page">
       <SectionHeading
         v-reveal
-        eyebrow="03 / How It Works"
-        title="От первой встречи до готовых фотографий."
+        title="Как проходит съёмка"
         heading-id="process-title"
       />
 

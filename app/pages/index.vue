@@ -15,8 +15,12 @@ useSeoMeta({
   <div class="home-page">
     <HomeHeroSection />
     <ServicesSection />
-    <ApproachSection />
-    <GraduationSection />
+    <OccasionsSection />
+    <PersonalGamesSection />
+    <div class="home-stories container-page">
+      <GraduationSection />
+      <ApproachSection />
+    </div>
     <FinalCTASection />
   </div>
 </template>

@@ -1,26 +1,39 @@
 import type { NavGroup, NavItem, NavLink } from '~/types/navigation'
 import { publicServices } from './services'
 
-/** Service pages for the header dropdown — same routes and copy as the services catalogue. */
-export const servicesNavigation: NavLink[] = publicServices.map(({ title, summary, href }) => ({
-  label: title,
-  to: href,
-  description: summary,
-}))
+const categoryLinks: Partial<Record<(typeof publicServices)[number]['slug'], NavLink[]>> = {
+  photography: [
+    { label: 'Форматы съёмки', to: '/services/photography#formats' },
+    { label: 'Виды и примеры', to: '/services/photography#examples' },
+    { label: 'Тарифы', to: '/services/photography#pricing' },
+  ],
+  photobooks: [
+    { label: 'Персональные фотокниги', to: '/services/photobooks/personal' },
+    { label: 'Выпускные альбомы', to: '/services/photobooks/graduation' },
+  ],
+}
+
+const servicesNavigation: NavItem[] = publicServices
+  .filter(({ availability }) => availability === 'available')
+  .map(({ slug, title, href }) => ({
+    label: title,
+    to: href,
+    children: categoryLinks[slug],
+  }))
 
 // Portfolio, FAQ and Contacts remain available by direct URL until their content is ready.
-// For an item with `children`, `to` is only the section's path prefix (marks the trigger as current);
-// there is no /services index page.
+const aboutLink: NavLink = { label: 'О нас', to: '/about' }
+
 export const mainNavigation: NavItem[] = [
-  { label: 'Услуги', to: '/services', children: servicesNavigation },
-  { label: 'О нас', to: '/about' },
+  ...servicesNavigation,
+  aboutLink,
 ]
 
 /** Opens the shared request form; with an empty selection it suggests the services first. */
 export const primaryCta: NavLink = { label: 'Создать заявку', to: '/checkout' }
 
 /** The header indicator opens the selection drawer; `to` is the full request form. */
-export const cartLink: NavLink = { label: 'Моя подборка', to: '/checkout' }
+export const cartLink: NavLink = { label: 'Моя заявка', to: '/checkout' }
 
 export const footerNavigation: NavGroup[] = [
   {
@@ -29,7 +42,7 @@ export const footerNavigation: NavGroup[] = [
   },
   {
     title: 'Компания',
-    links: [{ label: 'О нас', to: '/about' }],
+    links: [aboutLink],
   },
 ]
 

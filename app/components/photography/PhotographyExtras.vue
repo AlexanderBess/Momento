@@ -23,9 +23,9 @@ const items = photographyCrossSell
     <div class="container-page">
       <div class="border-t border-border pt-[clamp(3.5rem,2.5rem+4vw,6rem)]">
         <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading v-reveal eyebrow="05 / MOMENTO Extras" title="Сделайте воспоминания осязаемыми." heading-id="extras-title" />
+          <SectionHeading v-reveal title="Дополните съёмку фотокнигой" heading-id="extras-title" />
           <p v-reveal="80" class="max-w-sm text-[0.9375rem] leading-relaxed text-muted">
-            Дополните свою съёмку продуктами и услугами MOMENTO.
+            Фотокнигу и съёмку можно оформить в одной заявке.
           </p>
         </div>
 

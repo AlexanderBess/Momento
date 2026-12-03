@@ -34,6 +34,7 @@ const ctaImage: ImageAsset = {
         </div>
 
         <div class="order-1 md:order-2">
+          <BrandMark class="mb-4 size-8 text-accent" />
           <SectionHeading
             v-reveal
             as="h2"
