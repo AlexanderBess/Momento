@@ -1,3 +1,4 @@
+import { internalSource } from '#shared/contact-request'
 import {
   CONTACT_CHANNEL_LABELS,
   CONTACT_CHANNELS,
@@ -73,7 +74,7 @@ export function sanitizeLead(body: unknown): LeadRequest | null {
       comment: optStr(contact.comment, LIMITS.long),
     },
     consent: { personalData: true, at: str((b.consent as Record<string, unknown> | undefined)?.at, 40) },
-    source: { page: str((b.source as Record<string, unknown> | undefined)?.page, 300) },
+    source: { page: internalSource((b.source as Record<string, unknown> | undefined)?.page) },
     website: str(b.website, 200),
   }
 }

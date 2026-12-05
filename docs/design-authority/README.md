@@ -1,4 +1,6 @@
 # MOMENTO Design Authority v1.0
+
+For the homepage, shared shell and consultation flow, start with the [approved v2 package](../design-authority-v2/pages/home/START-HERE.md). The v1 rules continue to apply elsewhere.
 Статус: APPROVED / LOCKED. DA-01–08, все четыре акцентные палитры и Production Roadmap утверждены владельцем 02.12.2026. Версия: 1.0. Целевой выпуск: 04.12.2026, резерв 05.12.2026.
 
 Единый источник дизайн-требований для владельцев, разработчиков и AI-агентов. Сначала коммерческая ясность, затем авторская эстетика. Не является свидетельством готовности к выпуску: код, маршруты, ассеты, цены, доставка заявок и политика данных не проверялись.

@@ -42,10 +42,10 @@ export interface BrandConfig {
 
 export const brand: BrandConfig = {
   name: 'MOMENTO',
-  positioning: 'Студия персональных подарков и впечатлений',
-  tagline: 'Для тех, кому хочется подарить особенное',
-  description: 'MOMENTO — студия персональных подарков и впечатлений в Новосибирске и Бердске.',
-  region: 'Новосибирск · Бердск',
+  positioning: 'Студия особенных моментов',
+  tagline: 'Создаём. Проживаем. Сохраняем.',
+  description: 'MOMENTO — студия особенных моментов в Новосибирске и Бердске.',
+  region: 'Новосибирск и Бердск',
   contacts: {
     phone: '+7 995 011-51-13',
     email: null,

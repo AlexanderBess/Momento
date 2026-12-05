@@ -1,22 +1,22 @@
 import type { LeadRequest, LeadResponse } from '#shared/lead'
+import type { ContactDetails, ContactResponse } from '#shared/contact-request'
 
-/**
- * Lead delivery — the single client-side integration point for requests.
- *
- * Posts to the site's own endpoint (/api/leads), which forwards to Telegram; secrets never reach
- * the browser. Only a confirmed `{ ok: true }` from the server counts as delivered. A timeout or a
- * dropped connection is `network`: the request may or may not have arrived, so the caller retries
- * with the same idempotency key and the server will not deliver it twice.
- */
-export async function submitLead(lead: LeadRequest): Promise<LeadResponse> {
+type ContactSubmission = ContactDetails & { idempotencyKey: string; website: string }
+
+export function submitLead(lead: LeadRequest) { return postInquiry('/api/leads', lead) }
+export function submitContact(details: ContactSubmission) { return postInquiry('/api/contact', details) }
+
+function postInquiry(path: '/api/leads', payload: LeadRequest): Promise<LeadResponse>
+function postInquiry(path: '/api/contact', payload: ContactSubmission): Promise<ContactResponse>
+async function postInquiry(path: string, payload: LeadRequest | ContactSubmission): Promise<LeadResponse | ContactResponse> {
   try {
-    const response = await fetch('/api/leads', {
+    const response = await fetch(path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(lead),
+      body: JSON.stringify(payload),
       signal: AbortSignal.timeout(30000),
     })
-    const data = (await response.json().catch(() => null)) as LeadResponse | null
+    const data = (await response.json().catch(() => null)) as LeadResponse | ContactResponse | null
     if (data && typeof data.ok === 'boolean') {
       if (data.ok && response.ok && typeof data.requestNumber === 'string') return data
       if (!data.ok) return data

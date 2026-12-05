@@ -1,124 +1,143 @@
 <script setup lang="ts">
 import { Menu, ShoppingBag } from '@lucide/vue'
-import { cartLink, mainNavigation } from '~/config/navigation'
+import { aboutLink, cartLink } from '~/config/navigation'
 
-/**
- * `scrolled` is driven by a sentinel at the top of the page (see layouts/default.vue)
- * instead of a scroll listener — no work on every scroll frame.
- */
-defineProps<{ scrolled: boolean }>()
-
-// The number of saved positions is available after client hydration.
+defineProps<{ scrolled: boolean; home: boolean }>()
 const { count: cartCount } = useCart()
 const { drawerOpen, openDrawer } = useSelection()
-const cartLabel = computed(() => (cartCount.value ? `${cartLink.label}, позиций: ${cartCount.value}` : `${cartLink.label}, пусто`))
-
+const { openContact } = useContactPanel()
+const cartLabel = computed(() => cartCount.value ? `${cartLink.label}, позиций: ${cartCount.value}` : `${cartLink.label}, пусто`)
 const menuOpen = ref(false)
-const menuButton = useTemplateRef<HTMLButtonElement>('menuButton')
-
-function closeMenu({ restoreFocus = true } = {}) {
-  menuOpen.value = false
-  if (restoreFocus) {
-    nextTick(() => {
-      if (!menuOpen.value && !drawerOpen.value) menuButton.value?.focus()
-    })
-  }
-}
-
 const route = useRoute()
-watch(
-  () => route.fullPath,
-  () => closeMenu({ restoreFocus: false }),
-)
+watch(() => route.fullPath, () => { menuOpen.value = false })
+
+// Closing the native menu first restores its trigger as the return target of the next dialog.
+async function fromMenu(action: () => void) {
+  menuOpen.value = false
+  await nextTick()
+  action()
+}
 </script>
 
 <template>
-  <header
-    class="site-header sticky z-40 h-(--header-height) rounded-card border border-border bg-surface transition-shadow duration-(--motion-fast) ease-standard"
-    :class="scrolled ? 'shadow-raised' : 'shadow-soft'"
-  >
-    <div class="flex h-full items-center justify-between gap-1 px-2 sm:gap-3 sm:px-[clamp(0.875rem,2.5vw,2rem)]">
+  <header class="site-header" :class="{ 'site-header--surface': scrolled || !home }">
+    <div class="site-header__bar">
       <AppLogo />
-
-      <nav aria-label="Основная навигация" class="hidden lg:block">
-        <ul class="flex items-center gap-1 xl:gap-3">
-          <li v-for="item in mainNavigation" :key="item.to">
-            <NavDropdown v-if="item.children?.length" :item="item" />
-            <NuxtLink
-              v-else
-              :to="item.to"
-              class="inline-flex min-h-11 items-center whitespace-nowrap rounded-button px-2 text-sm font-semibold text-text-secondary transition-colors duration-(--motion-fast) hover:text-accent aria-[current=page]:text-accent"
-            >
-              {{ item.label }}
-            </NuxtLink>
-          </li>
-        </ul>
-      </nav>
-
-      <div class="flex shrink-0 items-center gap-1 lg:gap-3">
-        <button
-          type="button"
-          :aria-label="cartLabel"
-          aria-haspopup="dialog"
-          :aria-expanded="drawerOpen"
-          class="relative inline-flex h-(--button-height) min-w-11 items-center justify-center gap-2 rounded-button px-2.5 text-text transition-colors duration-(--motion-button) hover:bg-text/5 lg:bg-accent lg:px-4 lg:text-on-accent lg:hover:bg-accent-hover"
-          @click="openDrawer"
-        >
-          <ShoppingBag class="size-5 shrink-0" :stroke-width="1.5" aria-hidden="true" />
-          <span class="hidden whitespace-nowrap text-sm font-semibold lg:inline">{{ cartLink.label }}</span>
-          <span class="absolute top-1 right-0 flex w-5 justify-center lg:static" aria-hidden="true">
-            <Transition name="cart-badge">
-              <span
-                v-if="cartCount"
-                :key="cartCount"
-                class="inline-flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full bg-accent px-1 text-[0.6875rem] leading-none font-bold text-on-accent tabular-nums lg:bg-on-accent lg:text-accent"
-              >
-                {{ cartCount }}
-              </span>
-            </Transition>
-          </span>
+      <nav aria-label="Основная навигация" class="site-header__nav">
+        <NavDropdown />
+        <NuxtLink :to="aboutLink.to">{{ aboutLink.label }}</NuxtLink>
+        <button type="button" aria-haspopup="dialog" @click="openContact()">
+          Контакты
         </button>
-
+      </nav>
+      <div class="flex items-center gap-1">
         <button
-          ref="menuButton"
+          type="button" class="site-header__cart" :aria-label="cartLabel"
+          aria-haspopup="dialog" :aria-expanded="drawerOpen" @click="openDrawer"
+        >
+          <ShoppingBag class="size-5 lg:hidden" :stroke-width="1.6" aria-hidden="true" />
+          <span class="hidden lg:inline">{{ cartLink.label }}</span>
+          <span class="site-header__count" aria-hidden="true">{{ cartCount }}</span>
+        </button>
+        <button
           type="button"
-          class="inline-flex size-11 items-center justify-center rounded-button text-text transition-colors duration-(--motion-fast) hover:bg-text/5 lg:hidden"
+          class="grid size-11 place-items-center rounded-full lg:hidden"
           :aria-expanded="menuOpen"
           aria-controls="mobile-navigation"
+          aria-haspopup="dialog"
           aria-label="Открыть меню"
-          @click="menuOpen = !menuOpen && !drawerOpen"
+          @click="menuOpen = true"
         >
           <Menu class="size-6" :stroke-width="1.5" aria-hidden="true" />
         </button>
       </div>
     </div>
-
-    <MobileNavigation id="mobile-navigation" :open="menuOpen" @close="closeMenu()" />
+    <MobileNavigation
+      id="mobile-navigation" :open="menuOpen"
+      @close="menuOpen = false" @contact="fromMenu(openContact)" @request="fromMenu(openDrawer)"
+    />
   </header>
 </template>
 
 <style scoped>
 .site-header {
-  top: 0.75rem;
-  margin: 0.75rem max(0.75rem, calc((100% - var(--container-content)) / 2)) 0;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header-height);
+  flex-shrink: 0;
+  color: var(--signature-ink);
 }
 
-/* The counter pops in when it appears or changes. */
-.cart-badge-enter-active {
+.site-header__bar {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  max-width: calc(var(--container-content) + 2 * var(--gutter));
+  margin: auto;
+  padding-inline: var(--gutter);
+  height: 100%;
+}
+
+.site-header__bar::before {
+  content: '';
+  position: absolute;
+  inset: .3rem max(.4rem, calc(var(--gutter) * .35));
+  z-index: -1;
+  pointer-events: none;
+
+  background: rgb(246 243 237 / 76%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgb(225 216 208 / 50%);
+  border-radius: 1.15rem;
+  box-shadow: 0 2px 12px rgb(53 38 55 / 4%);
+
   transition:
-    transform var(--motion-normal) var(--ease-enter),
-    opacity var(--motion-normal) var(--ease-standard);
+    background-color var(--motion-normal),
+    border-color var(--motion-normal),
+    box-shadow var(--motion-normal);
 }
 
-.cart-badge-enter-from {
-  opacity: 0;
-  transform: scale(0.9);
+.site-header--surface .site-header__bar::before {
+  background: var(--signature-ivory);
+  border-color: #e1d8d0;
+  box-shadow: 0 5px 24px -12px #35263752;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .cart-badge-enter-from {
-    opacity: 1;
-    transform: none;
+.site-header__nav { display: none; }
+.site-header__cart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  gap: .65rem;
+  border-radius: 3rem;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.site-header__count {
+  display: grid; place-items: center; min-width: 1.05rem; height: 1.05rem;
+  padding-inline: .18rem; border-radius: 2rem; font-size: .64rem; line-height: 1; font-variant-numeric: tabular-nums;
+  position: absolute; top: 0; right: 0; color: white; background: var(--signature-lavender);
+}
+@media (min-width: 1024px) {
+  .site-header__nav {
+    display: flex; align-items: center; gap: clamp(.75rem, 2vw, 2.6rem);
+    margin-left: auto; margin-right: clamp(1rem, 2vw, 2rem);
   }
+  .site-header__nav > :is(a,button) {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-size: .95rem; font-weight: 600;
+  }
+  .site-header__nav > :is(a,button):hover { color: var(--signature-lavender); }
+  .site-header__cart { padding: .4rem .7rem .4rem 1.35rem; color: white; background: var(--signature-lavender); }
+  .site-header__cart:hover { background: var(--color-accent-hover); }
+  .site-header__count { position: static; background: #ffffff26; color: white; min-width: 1.75rem; height: 1.75rem; font-size: .83rem; }
 }
 </style>

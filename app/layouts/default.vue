@@ -19,7 +19,7 @@ const route = useRoute()
       Перейти к содержимому
     </a>
 
-    <AppHeader :scrolled="!atTop" />
+    <AppHeader :scrolled="!atTop" :home="route.path === '/'" />
 
     <main id="main" class="flex-1" tabindex="-1" :data-service="route.meta.service">
       <slot />
@@ -32,6 +32,7 @@ const route = useRoute()
 
     <!-- «Моя подборка»: drawer, position editor above it, confirmations above both (top-layer order). -->
     <ClientOnly>
+      <ContactPanel />
       <SelectionDrawer />
       <ItemEditor />
       <ConfirmHost />

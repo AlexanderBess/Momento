@@ -1,31 +1,41 @@
 <script setup lang="ts">
-import { services } from '~/config/services'
-import type { ServiceSlug, ServiceTheme } from '~/types/service'
-
-const directionThemes: Partial<Record<ServiceSlug, ServiceTheme>> = {
-  photography: 'photography',
-  photobooks: 'photobooks',
-  'photo-gifts': 'printing',
-  'personal-adventures': 'games',
-}
-
-const directions = services.flatMap((service) => {
-  const theme = directionThemes[service.slug]
-  return theme ? [{ service, theme }] : []
-})
+import { worlds } from '~/config/homeWorlds'
 </script>
 
 <template>
-  <section id="services" class="home-directions container-page" aria-labelledby="services-title">
-    <div class="home-directions__intro">
-      <p class="eyebrow text-accent">Подарки и впечатления</p>
-      <h2 id="services-title" class="font-display text-h2">Выберите, что подарить</h2>
-      <p class="text-text-secondary">От семейной съёмки до игры по истории близкого человека.</p>
-    </div>
-    <ul class="home-services" role="list">
-      <li v-for="direction in directions" :key="direction.service.slug">
-        <ServiceCard :service="direction.service" :theme="direction.theme" />
+  <section id="services" class="worlds home-container" aria-labelledby="services-title">
+    <h2 id="services-title" class="font-display">Наши направления</h2>
+    <ul class="worlds__grid" role="list">
+      <li v-for="world in worlds" :key="world.service.slug">
+        <ServiceCard :world="world" />
       </li>
     </ul>
   </section>
 </template>
+
+<style scoped>
+.worlds {
+  padding-block: clamp(1.25rem, 3vw, 3rem) clamp(2.5rem, 5vw, 5.5rem);
+}
+
+.worlds h2 {
+  margin-bottom: clamp(1.3rem, 2.6vw, 2.5rem);
+  text-align: center;
+  font-size: clamp(2rem, 4.25vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.worlds__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 1.5vw, 1.5rem);
+}
+
+@media (max-width: 57.99rem) {
+  .worlds__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.625rem, 2vw, 1rem);
+  }
+}
+</style>

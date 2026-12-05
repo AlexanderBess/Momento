@@ -23,6 +23,10 @@ export default defineNuxtConfig({
     telegramChatId: '',
     // Overridable only for local testing against a stub (NUXT_TELEGRAM_API_BASE).
     telegramApiBase: 'https://api.telegram.org',
+    public: {
+      // Set only after the owner approves and publishes the matching document at /privacy.
+      contactConsentVersion: '',
+    },
   },
 
   routeRules: {

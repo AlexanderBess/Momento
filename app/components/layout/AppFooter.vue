@@ -1,87 +1,120 @@
 <script setup lang="ts">
-import { Camera, MapPin, MessageCircle, Send } from '@lucide/vue'
-import type { Component } from 'vue'
-import { brand, type SocialNetwork } from '~/config/brand'
-import { footerNavigation, legalLinks } from '~/config/navigation'
+import { AtSign, MapPin, Phone, Send } from '@lucide/vue'
+import { brand } from '~/config/brand'
+import { worlds } from '~/config/homeWorlds'
+import { aboutLink, cartLink, legalLinks } from '~/config/navigation'
 
-const { contacts, socials, legal } = brand
+const { contacts, legal } = brand
 const year = new Date().getFullYear()
-
+const availableWorlds = worlds.filter(({ service }) => service.availability === 'available')
+const socialLinks = brand.socials.filter(({ network, url }) => url && ['telegram', 'vk', 'max'].includes(network))
 const phoneHref = contacts.phone ? `tel:${contacts.phone.replace(/[^\d+]/g, '')}` : null
-const hasContacts = Boolean(contacts.phone || contacts.email || contacts.city || contacts.workingHours)
-const socialIcons: Partial<Record<SocialNetwork, Component>> = {
-  telegram: Send,
-  instagram: Camera,
-  whatsapp: MessageCircle,
-}
-const legalLine = [legal.companyName, legal.inn && `ИНН ${legal.inn}`, legal.ogrn && `ОГРН ${legal.ogrn}`]
-  .filter(Boolean)
-  .join(' · ')
+const commonHandle = socialLinks[0]?.handle
+const sameHandle = Boolean(commonHandle && socialLinks.every(({ handle }) => handle === commonHandle))
+const legalLine = [legal.companyName, legal.inn && `ИНН ${legal.inn}`, legal.ogrn && `ОГРН ${legal.ogrn}`].filter(Boolean).join(' · ')
+const { openContact } = useContactPanel()
+const { openDrawer } = useSelection()
 </script>
 
 <template>
-  <footer class="border-t border-border bg-surface">
-    <div class="editorial-grid container-page gap-y-8 py-10 md:py-12">
-      <div class="col-span-4 flex flex-col gap-3 lg:col-span-6">
-        <AppLogo class="self-start" />
-        <p class="font-display text-xl text-text">{{ brand.tagline }}</p>
-        <p class="flex items-center gap-2 text-sm text-muted">
-          <MapPin class="size-4 shrink-0 text-accent" :stroke-width="1.75" aria-hidden="true" />
-          {{ brand.region }}
-        </p>
-
-        <address v-if="hasContacts" class="mt-2 flex flex-col gap-1.5 text-sm not-italic">
-          <a v-if="contacts.phone && phoneHref" :href="phoneHref" class="inline-flex min-h-11 w-fit items-center font-semibold hover:text-accent">{{ contacts.phone }}</a>
-          <a v-if="contacts.email" :href="`mailto:${contacts.email}`" class="w-fit hover:text-accent">{{ contacts.email }}</a>
-          <span v-if="contacts.city" class="text-muted">{{ contacts.city }}</span>
-          <span v-if="contacts.workingHours" class="text-muted">{{ contacts.workingHours }}</span>
-        </address>
-
-        <ul v-if="socials.length" class="grid max-w-sm grid-cols-2 gap-x-3 gap-y-1 text-sm">
-          <li v-for="social in socials" :key="social.network">
-            <component
-              :is="social.url ? 'a' : 'span'"
-              v-bind="social.url ? { href: social.url, target: '_blank', rel: 'noopener noreferrer' } : {}"
-              class="inline-flex min-h-11 items-center gap-2 rounded-button"
-              :class="social.url && 'hover:text-accent'"
-            >
-              <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-button border border-border text-accent" aria-hidden="true">
-                <component :is="socialIcons[social.network]" v-if="socialIcons[social.network]" class="size-4" :stroke-width="1.75" />
-                <span v-else class="text-[0.625rem] font-bold">{{ social.network.toUpperCase() }}</span>
-              </span>
-              <span class="flex min-w-0 flex-col">
-                <span class="font-semibold">{{ social.label }}</span>
-                <span class="text-xs text-muted">{{ social.handle }}</span>
-              </span>
-            </component>
-          </li>
-        </ul>
+  <footer class="signature-footer">
+    <div class="container-page">
+      <div class="signature-footer__grid">
+        <div class="signature-footer__brand">
+          <AppLogo footer />
+          <p class="signature-footer__philosophy">{{ brand.tagline }}</p>
+          <p class="signature-footer__location"><MapPin aria-hidden="true" /> {{ brand.region }}</p>
+        </div>
+        <nav class="signature-footer__column" aria-label="Направления">
+          <h2>Направления</h2>
+          <ul>
+            <li v-for="{ service } in availableWorlds" :key="service.slug">
+              <NuxtLink :to="service.href">{{ service.title }}</NuxtLink>
+            </li>
+          </ul>
+        </nav>
+        <nav class="signature-footer__column" aria-label="Студия">
+          <h2>{{ brand.name }}</h2>
+          <ul>
+            <li><NuxtLink :to="aboutLink.to">{{ aboutLink.label }}</NuxtLink></li>
+            <li><button type="button" aria-haspopup="dialog" @click="openContact()">Контакты</button></li>
+            <li><button type="button" aria-haspopup="dialog" @click="openDrawer">{{ cartLink.label }}</button></li>
+          </ul>
+        </nav>
+        <section class="signature-footer__contacts signature-footer__column" aria-labelledby="footer-contacts">
+          <h2 id="footer-contacts">На связи</h2>
+          <address>
+            <a v-if="phoneHref" :href="phoneHref"><Phone aria-hidden="true" /> {{ contacts.phone }}</a>
+            <a v-if="contacts.email" :href="`mailto:${contacts.email}`">{{ contacts.email }}</a>
+            <span v-if="sameHandle" class="signature-footer__handle"><AtSign aria-hidden="true" /> {{ commonHandle }}</span>
+            <span v-if="contacts.city">{{ contacts.city }}</span>
+            <span v-if="contacts.workingHours">{{ contacts.workingHours }}</span>
+          </address>
+          <ul class="signature-footer__socials">
+            <li v-for="social in socialLinks" :key="social.network">
+              <a :href="social.url!" target="_blank" rel="noopener noreferrer">
+                <Send v-if="social.network === 'telegram'" class="size-3.5" aria-hidden="true" />
+                <span v-if="social.network === 'vk'" aria-hidden="true" class="text-xs font-bold">VK</span>
+                {{ social.label }}
+              </a>
+            </li>
+          </ul>
+        </section>
       </div>
-
-      <nav v-for="group in footerNavigation" :key="group.title" :aria-label="group.title" class="col-span-2 lg:col-span-3">
-        <h2 class="text-sm font-semibold">{{ group.title }}</h2>
-        <ul class="mt-1 flex flex-col">
-          <li v-for="link in group.links" :key="link.to">
-            <NuxtLink
-              :to="link.to"
-              class="inline-flex min-h-11 items-center text-sm text-text-secondary transition-colors duration-(--motion-fast) hover:text-accent"
-            >
-              {{ link.label }}
-            </NuxtLink>
-          </li>
-        </ul>
-      </nav>
-    </div>
-
-    <div class="container-page flex flex-col justify-between border-t border-border/70 py-3 text-xs text-muted md:flex-row md:items-center">
-      <p>© {{ year }} {{ brand.name }}<template v-if="legalLine"> · {{ legalLine }}</template></p>
-      <ul class="flex flex-wrap gap-x-6 gap-y-2">
-        <li v-for="link in legalLinks" :key="link.to">
-          <NuxtLink :to="link.to" class="inline-flex min-h-11 items-center underline-offset-4 hover:text-text hover:underline">
-            {{ link.label }}
-          </NuxtLink>
-        </li>
-      </ul>
+      <div class="signature-footer__legal">
+        <p>© {{ brand.name }} {{ year }}<template v-if="legalLine"> · {{ legalLine }}</template></p>
+        <NuxtLink v-for="link in legalLinks" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
+      </div>
     </div>
   </footer>
 </template>
+
+<style scoped>
+.signature-footer {
+  background: var(--signature-plum);
+  color: var(--signature-ivory);
+  --color-focus: var(--signature-gold);
+  font-size: .9rem;
+}
+.signature-footer__grid {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1.65rem .9rem; padding-block: clamp(2.25rem, 4.2vw, 4.25rem);
+}
+.signature-footer__brand, .signature-footer__contacts { grid-column: 1 / -1; }
+.signature-footer__philosophy {
+  margin: .9rem 0; font: italic 400 1.05rem/1.5 var(--font-serif); color: #e8dce6;
+}
+.signature-footer__location, .signature-footer address a, .signature-footer__handle {
+  display: flex; align-items: center; gap: .6rem;
+}
+.signature-footer__location svg, .signature-footer address svg {
+  width: 1.05rem; height: 1.05rem; color: var(--signature-gold);
+}
+.signature-footer h2 {
+  color: var(--signature-gold);
+  font: 500 clamp(1.1rem, 1.5vw, 1.4rem)/1.35 var(--font-serif); margin-bottom: .35rem;
+}
+.signature-footer address { display: grid; font-style: normal; gap: .1rem; }
+.signature-footer__handle { min-height: 32px; }
+.signature-footer li :is(a,button), .signature-footer address a, .signature-footer__legal a {
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.signature-footer :is(a,button):hover { text-decoration: underline; text-underline-offset: .25em; }
+.signature-footer__socials { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.signature-footer__socials a {
+  justify-content: center; gap: .4rem; border: 1px solid #a893a4;
+  border-radius: 2rem; padding: .25rem .8rem; font-size: .75rem;
+}
+.signature-footer__legal {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  border-top: 1px solid #786877; gap: .15rem 2rem;
+  padding-block: 1rem; font-size: .77rem; color: #e8dce6;
+}
+@media (min-width: 1024px) {
+  .signature-footer__grid { grid-template-columns: 1.3fr .86fr .77fr 1fr; gap: 0; }
+  .signature-footer__brand, .signature-footer__contacts { grid-column: auto; }
+  .signature-footer__column {
+    border-left: 1px solid #786877; padding-inline: clamp(1.25rem, 2.5vw, 2.75rem) .75rem;
+  }
+}
+</style>

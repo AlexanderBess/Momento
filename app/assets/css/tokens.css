@@ -98,6 +98,13 @@
 }
 
 :root {
+  --signature-ivory: #f6f3ed;
+  --signature-lavender: #72549a;
+  --signature-plum: #352637;
+  --signature-ink: #30272c;
+  --signature-muted: #62545c;
+  --signature-gold: #d8b77d;
+
   --motion-button: 150ms;
   --motion-fast: 180ms;
   --motion-normal: 200ms;

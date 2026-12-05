@@ -1,6 +1,7 @@
 # Decision Log
 | ID | Статус | Решение |
 |---|---|---|
+| DA2-05/06 | APPROVED FOR IMPLEMENTATION | 2026-12-04. The [v2 homepage package](../design-authority-v2/pages/home/START-HERE.md) governs homepage composition, seamless section transitions, shared shell and separate consultation flow. Availability, pricing, order handling and release gates remain in force. Visual acceptance of the implemented page is pending owner review. |
 | DA-01 | APPROVED | The Art of Stories, Emotional Editorial, Artifact Uprising основной референс, умеренный Beyond the Frame, существующая звёздочка, выборочный редизайн, коммерческий UX. |
 | DA-02/03 | APPROVED | Одноуровневый sticky Header без изменения высоты, визуальные карточки, Noto Serif Display + Manrope, русский интерфейс, лёгкий motion. |
 | DA-04/05 | APPROVED | Signature Lavender; Фотосессии / Фотокниги / Фотопечать / Персональные игры; гибридная архитектура; общая Design System; игры как интерактивные подарки. |

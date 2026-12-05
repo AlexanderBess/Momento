@@ -93,7 +93,9 @@ defineExpose({ el: dialog })
   >
     <div class="flex max-h-[inherit] flex-col">
       <header class="flex shrink-0 items-start justify-between gap-4 px-5 pt-5 pb-3 sm:px-7 sm:pt-6">
-        <h2 :id="`${uid}-title`" :class="hideTitle ? 'sr-only' : 'font-display text-[1.75rem] leading-tight'">{{ title }}</h2>
+        <h2 :id="`${uid}-title`" :class="hideTitle ? 'sr-only' : 'font-display text-[1.75rem] leading-tight'">
+          <slot name="title">{{ title }}</slot>
+        </h2>
         <button
           type="button"
           class="-mt-1 -mr-2 ml-auto inline-flex size-11 shrink-0 items-center justify-center rounded-full text-text transition-colors hover:bg-text/6"

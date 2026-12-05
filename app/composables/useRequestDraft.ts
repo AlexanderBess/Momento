@@ -7,8 +7,7 @@ import { createId } from '~/lib/ids'
  * a failed sending, a reload or a detour to a service page never loses what was typed.
  * Consent is never stored — it is given again for each sending.
  *
- * Also keeps the idempotency key of the current request, so a retry after an unclear failure
- * (timeout, dropped connection) can never deliver the same request twice.
+ * Keeps the idempotency key of the current payload for retry after a timeout or dropped connection.
  * Cleared after a confirmed delivery; dropped after 30 days without changes, like the selection.
  */
 
@@ -121,21 +120,15 @@ export function useRequestDraft() {
     write({ savedAt: Date.now(), draft: draft.value, sending: sending.value })
   }
 
-  /**
-   * Key for sending `content`. A retry of the same content reuses the key; so does any retry after
-   * an unclear failure (the server may already have the request). After a definite refusal a new
-   * content gets a new key.
-   */
+  /** Retries of the same request reuse its key. Edited content is a separate request. */
   function keyFor(payload: string): string {
     const content = hash(payload)
     const current = sending.value
-    if (current && (current.content === content || current.lastFailure === 'network')) {
-      sending.value = { ...current, content }
-    } else {
+    if (!current || current.content !== content) {
       sending.value = { key: createId('req').replace('_', '-'), content, lastFailure: null }
     }
     save()
-    return sending.value.key
+    return sending.value!.key
   }
 
   function markFailure(reason: LeadFailureReason) {
