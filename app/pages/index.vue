@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { Pause, Play } from '@lucide/vue'
+import LivingCanvasWave from '~/components/decor/LivingCanvasWave.vue'
 import HomeHeroSection from '~/components/home/HeroSection.vue'
 import HomeFinalCTA from '~/components/home/FinalCTASection.vue'
+import { useLivingFlow } from '~/composables/useLivingFlow'
 import { brand } from '~/config/brand'
 
 useSeoMeta({
@@ -12,10 +15,13 @@ useSeoMeta({
 })
 
 const canvas = useTemplateRef('canvas')
+const flow = useLivingFlow()
+const { available, paused } = flow
 let observer: IntersectionObserver | undefined
 
 onMounted(() => {
-  if (!window.matchMedia('(min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference)').matches
+  if (typeof window.matchMedia !== 'function'
+    || !window.matchMedia('(min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference)').matches
     || !('IntersectionObserver' in window)) return
   observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -32,15 +38,25 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <template>
   <div ref="canvas" class="home-page">
-    <svg class="home-canvas__curves" viewBox="0 0 1440 2400" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M-80 1015 C220 1145 423 1119 708 1082 S1226 1028 1500 1188" />
-      <path d="M-80 1034 C236 1153 434 1145 746 1096 S1254 1050 1500 1211" />
-      <path d="M-80 1982 C210 1878 449 1944 721 2000 S1193 2133 1500 1966" />
-    </svg>
     <HomeHeroSection />
+    <div class="home-flow-start">
+      <LivingCanvasWave :variant="0" :flow="flow" />
+      <button
+        v-if="available" type="button" class="home-flow-control"
+        :title="paused ? 'Включить анимацию' : 'Приостановить анимацию'"
+        :aria-label="paused ? 'Включить анимацию' : 'Приостановить анимацию'"
+        @click="paused = !paused"
+      >
+        <Play v-if="paused" aria-hidden="true" />
+        <Pause v-else aria-hidden="true" />
+      </button>
+    </div>
     <ServicesSection />
+    <LivingCanvasWave :variant="1" :flow="flow" />
     <ApproachSection />
+    <LivingCanvasWave :variant="2" :flow="flow" />
     <OccasionsSection />
+    <LivingCanvasWave :variant="3" :flow="flow" />
     <HomeFinalCTA />
   </div>
 </template>
