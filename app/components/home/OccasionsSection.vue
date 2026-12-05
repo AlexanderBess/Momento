@@ -125,7 +125,7 @@ async function revealPicture(id: string, event: Event) {
         :aria-busy="requested !== active"
         class="occasions__panel"
       >
-        <TransitionGroup tag="div" name="occasion-art" class="occasions__art">
+        <div class="occasions__art">
           <img
             v-for="occasion in pictures"
             :key="occasion.id"
@@ -141,7 +141,7 @@ async function revealPicture(id: string, event: Event) {
             @load="revealPicture(occasion.id, $event)"
             @error="revealPicture(occasion.id, $event)"
           />
-        </TransitionGroup>
+        </div>
         <div :key="active.id" class="occasions__copy">
           <h3>{{ active.title }} <em>{{ active.accent }}</em></h3>
           <p>{{ active.description }}</p>
@@ -166,7 +166,6 @@ async function revealPicture(id: string, event: Event) {
 <style scoped>
 .occasions {
   padding-block: clamp(2.5rem, 4.5vw, 4rem) clamp(1.3rem, 2.8vw, 3rem);
-  background: radial-gradient(ellipse at 46% 58%, color-mix(in srgb, var(--home-blush) 78%, transparent) 0%, transparent 73%);
 }
 .occasions__intro { text-align: center; }
 .occasions h2, .occasions h3 {
@@ -215,7 +214,7 @@ async function revealPicture(id: string, event: Event) {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  isolation: isolate;
+  filter: drop-shadow(0 .55rem .85rem rgb(96 67 50 / 15%));
 }
 .occasions__picture {
   position: absolute;
@@ -223,16 +222,14 @@ async function revealPicture(id: string, event: Event) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 82%, transparent),
-    linear-gradient(0deg, transparent, #000 12%, #000 90%, transparent);
-  mask-composite: intersect;
+  visibility: hidden;
+  border-radius: clamp(.65rem, 1.35vw, 1.25rem);
+  mask-image: linear-gradient(90deg, #000 87%, transparent);
 }
 .occasions__picture.is-group-photo {
-  mask-image: linear-gradient(90deg, transparent, #000 3.5%, #000 96%, transparent),
-    linear-gradient(0deg, transparent, #000 7%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, #000 95%, transparent);
 }
-.occasions__picture.is-visible { opacity: 1; }
+.occasions__picture.is-visible { visibility: visible; }
 .occasions__copy { max-width: 30rem; }
 .occasions h3 { font-size: clamp(2rem, 3.75vw, 3.55rem); }
 .occasions h3 em { display: block; }
@@ -273,9 +270,6 @@ async function revealPicture(id: string, event: Event) {
 }
 .occasions__arrow { flex: none; margin-left: auto; color: var(--home-lavender); }
 @media (min-width: 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .occasions__picture { transition: opacity 375ms var(--ease-standard); }
-  .occasion-art-leave-active { z-index: -1; }
-  .occasions__picture.occasion-art-leave-to { opacity: 0; }
   .occasions__copy { animation: occasion-copy 280ms var(--ease-standard); }
   @keyframes occasion-copy { from { opacity: 0; transform: translateY(5px); } }
 }
@@ -283,10 +277,7 @@ async function revealPicture(id: string, event: Event) {
   .occasions__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
   .occasions__panel { grid-template-columns: minmax(0, 1fr); gap: 1rem; min-height: 0; }
   .occasions__copy { width: 100%; max-width: none; }
-  .occasions__picture {
-    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 93%, transparent),
-      linear-gradient(0deg, transparent, #000 10%, #000 93%, transparent);
-  }
+  .occasions__picture, .occasions__picture.is-group-photo { mask-image: none; }
   .occasions__copy p { margin-top: .6rem; }
 }
 </style>

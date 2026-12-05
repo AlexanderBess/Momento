@@ -46,6 +46,7 @@ const titleId = useId()
   aspect-ratio: 2 / 3;
   border-radius: clamp(.75rem, 1.1vw, 1.1rem);
   background: var(--world-deep);
+  box-shadow: 0 .2rem .45rem rgb(67 43 40 / 9%), 0 .85rem 1.65rem -.65rem rgb(67 43 40 / 24%);
   color: #fffaf4;
   text-align: center;
 }

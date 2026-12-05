@@ -32,6 +32,11 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <template>
   <div ref="canvas" class="home-page">
+    <svg class="home-canvas__curves" viewBox="0 0 1440 2400" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-80 1015 C220 1145 423 1119 708 1082 S1226 1028 1500 1188" />
+      <path d="M-80 1034 C236 1153 434 1145 746 1096 S1254 1050 1500 1211" />
+      <path d="M-80 1982 C210 1878 449 1944 721 2000 S1193 2133 1500 1966" />
+    </svg>
     <HomeHeroSection />
     <ServicesSection />
     <ApproachSection />

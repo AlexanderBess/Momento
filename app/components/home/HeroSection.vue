@@ -27,6 +27,14 @@ function focusOccasions() {
         fetchpriority="high" loading="eager"
       >
     </picture>
+    <div class="home-hero__signature" aria-hidden="true">
+      <svg class="home-hero__curves" viewBox="0 0 1440 330" preserveAspectRatio="none">
+        <path d="M-40 200 C190 253 301 309 562 291 S1029 191 1480 232" />
+        <path d="M-40 218 C183 266 348 327 612 295 S1057 203 1480 248" />
+      </svg>
+      <BrandMark class="home-hero__star home-hero__star--upper" />
+      <BrandMark class="home-hero__star home-hero__star--lower" />
+    </div>
     <img
       class="home-hero__foreground"
       src="/images/pages/home/hero/signature-foreground.webp"

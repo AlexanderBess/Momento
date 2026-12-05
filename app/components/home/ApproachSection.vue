@@ -40,9 +40,7 @@ const principles = [
 
 <style scoped>
 .philosophy {
-  padding-block: clamp(2.75rem, 5.25vw, 5.5rem) clamp(2.8rem, 4.7vw, 5rem);
-  background: radial-gradient(ellipse at 24% 56%, rgb(216 183 125 / 10%), transparent 47%),
-    radial-gradient(ellipse at 75% 61%, rgb(199 169 175 / 9%), transparent 48%);
+  padding-block: clamp(1.65rem, 3vw, 3rem) clamp(2.2rem, 4.1vw, 4.5rem);
 }
 .philosophy__intro, .philosophy__end { text-align: center; }
 .philosophy__kicker, .philosophy__ornament {
@@ -91,7 +89,7 @@ const principles = [
 .philosophy__object {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 .65rem .65rem rgb(96 67 50 / 12%));
+  filter: drop-shadow(0 .45rem .35rem rgb(96 67 50 / 17%));
 }
 .philosophy__principle:not(.philosophy__principle--experience) .philosophy__object { margin-top: .65rem; }
 .philosophy__principle--experience {

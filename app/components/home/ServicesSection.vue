@@ -15,7 +15,7 @@ import { worlds } from '~/config/homeWorlds'
 
 <style scoped>
 .worlds {
-  padding-block: clamp(1.25rem, 3vw, 3rem) clamp(2.5rem, 5vw, 5.5rem);
+  padding-block: clamp(1.25rem, 3vw, 3rem) clamp(1.9rem, 3.5vw, 3.75rem);
 }
 
 .worlds h2 {
