@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer'
 import { createHash } from 'node:crypto'
 import type { H3Event } from 'h3'
 import type { LeadResponse } from '#shared/lead'
@@ -27,7 +28,7 @@ function allowAttempt(event: H3Event, kind: string) {
 export async function readInquiry(event: H3Event, kind: 'contact' | 'lead', limit: number):
 Promise<{ body: Record<string, unknown> } | { status: number }> {
   if (!allowAttempt(event, kind)) {
-    setHeader(event, 'Retry-After', String(RATE_WINDOW / 1000))
+    setHeader(event, 'Retry-After', RATE_WINDOW / 1000)
     return { status: 429 }
   }
   if (Number(getHeader(event, 'content-length') ?? 0) > limit) return { status: 413 }
