@@ -16,6 +16,7 @@
     text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: transparent;
     scroll-padding-top: calc(var(--header-height) + 1rem);
+    scrollbar-gutter: stable;
   }
 
   @media (prefers-reduced-motion: no-preference) {
