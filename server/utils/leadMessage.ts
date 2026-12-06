@@ -1,3 +1,4 @@
+import { describePhotography, normalizePhotographyConfig, photographyFreeText } from '#shared/photography'
 import { internalSource } from '#shared/contact-request'
 import {
   CONTACT_CHANNEL_LABELS,
@@ -113,6 +114,29 @@ export function preparePhotobookLeadItems(items: LeadItem[]): LeadItem[] | null 
   return prepared
 }
 
+export function preparePhotographyLeadItems(items: LeadItem[]): LeadItem[] | null {
+  const prepared: LeadItem[] = []
+  let seenPhotography = false
+  for (const item of items) {
+    if (item.service !== 'photography') {
+      prepared.push(item)
+      continue
+    }
+    const config = normalizePhotographyConfig(item.config)
+    if (!config || seenPhotography) return null
+    seenPhotography = true
+    const position = describePhotography(config)
+    prepared.push({
+      ...item,
+      ...position,
+      status: null,
+      priceIsDemo: false,
+      config: { ...config },
+    })
+  }
+  return prepared
+}
+
 const escapeHtml = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 const rub = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 })
@@ -183,7 +207,18 @@ export function leadMessageBlocks(lead: LeadRequest, requestNumber: string): str
       item.service === 'photobooks' && typeof item.config.projectId === 'string' && `   Проект: ${e(item.config.projectId)}`,
       `   ${item.service === 'photobooks' ? 'Стоимость' : 'Цена'}: ${price}${item.quantity > 1 ? ` × ${item.quantity}` : ''}`,
     ]
-    blocks.push(lines.filter(Boolean).join('\n'))
+    const position = lines.filter(Boolean).join('\n')
+    const config = item.service === 'photography' ? normalizePhotographyConfig(item.config) : null
+    const text = config ? photographyFreeText(config) : []
+    const combined = [position, ...text.map(e)].join('\n')
+    if (combined.length <= 3800) {
+      blocks.push(combined)
+    } else if (text.length) {
+      // Split before escaping, so a chunk never breaks a Telegram HTML entity or a surrogate pair.
+      blocks.push(position, ...text.flatMap(line => (line.match(/[\s\S]{1,600}(?![\uDC00-\uDFFF])/g) ?? []).map(e)))
+    } else {
+      blocks.push(position)
+    }
   })
 
   const priced = lead.items.filter((i) => i.price !== null)

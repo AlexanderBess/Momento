@@ -1,6 +1,6 @@
 import { todayIso, validateLead, type LeadResponse } from '#shared/lead'
 import { deliverInquiry, readInquiry, validRequestKey } from '../utils/inquiry'
-import { leadMessageBlocks, preparePhotobookLeadItems, sanitizeLead, splitMessages } from '../utils/leadMessage'
+import { leadMessageBlocks, preparePhotographyLeadItems, preparePhotobookLeadItems, sanitizeLead, splitMessages } from '../utils/leadMessage'
 
 export default defineEventHandler(async (event) => {
   const reply = (status: number, response: LeadResponse) => {
@@ -20,7 +20,11 @@ export default defineEventHandler(async (event) => {
   if (!items) {
     return reply(422, { ok: false, reason: 'invalid', fields: { items: 'Проверьте параметры фотокниги в подборке.' } })
   }
-  lead.items = items
+  const prepared = preparePhotographyLeadItems(items)
+  if (!prepared) {
+    return reply(422, { ok: false, reason: 'invalid', fields: { items: 'Проверьте параметры фотосъёмки в подборке.' } })
+  }
+  lead.items = prepared
   const yesterday = todayIso(new Date(Date.now() - 24 * 60 * 60 * 1000))
   const fields = validateLead({ ...lead, consent: lead.consent.personalData }, yesterday)
   if (Object.keys(fields).length) return reply(422, { ok: false, reason: 'invalid', fields })

@@ -1,11 +1,27 @@
 <script setup lang="ts">
 import { Check } from '@lucide/vue'
 import { photographyPackages, type PhotographyExtraId } from '~/config/photography'
-import { availablePhotographyExtras, photographyDirections, type PhotographyConfig } from '~/lib/selection'
+import { choosePhotography, type PhotographyConfig } from '#shared/photography'
+import { availablePhotographyExtras, photographyDirections } from '#shared/photographyCatalog'
 
-/** Photography position: direction, package and add-ons (same options as the pricing section). */
+/** Preserve legacy package controls and reuse the booking fields for new positions. */
 const model = defineModel<PhotographyConfig>({ required: true })
 const uid = useId()
+const confirm = useConfirm()
+
+async function convert() {
+  const current = model.value
+  if (current.mode) return
+  const answer = await confirm.ask({
+    title: 'Перейти на почасовую съёмку?',
+    message: 'Пакет и опция дополнительного часа будут заменены выбранной продолжительностью. Остальные опции сохранятся.',
+    confirmLabel: 'Выбрать часы',
+    cancelLabel: 'Оставить пакет',
+  })
+  if (answer === 'confirm') {
+    model.value = choosePhotography(current, { mode: 'hourly', direction: current.direction ?? 'portraits' })
+  }
+}
 
 const priceLabel = (price: number | null) => (price === null ? 'по запросу' : formatRub(price))
 
@@ -16,7 +32,13 @@ function toggleExtra(id: PhotographyExtraId) {
 </script>
 
 <template>
-  <div class="grid gap-7">
+  <PhotographyBookingFields
+    v-if="model.mode"
+    :model-value="model"
+    editable
+    @update:model-value="model = $event"
+  />
+  <div v-else class="grid gap-7">
     <fieldset>
       <legend class="text-sm font-semibold">Направление <span class="font-normal text-muted">— необязательно</span></legend>
       <div class="mt-3 flex flex-wrap gap-2">
@@ -26,7 +48,7 @@ function toggleExtra(id: PhotographyExtraId) {
         </label>
         <label v-for="d in photographyDirections" :key="d.id" class="chip" :class="model.direction === d.id && 'is-selected'">
           <input type="radio" class="sr-only" :name="`${uid}-direction`" :checked="model.direction === d.id" @change="model = { ...model, direction: d.id }">
-          {{ d.label }}
+          {{ d.legacyLabel }}
         </label>
       </div>
     </fieldset>
@@ -79,5 +101,8 @@ function toggleExtra(id: PhotographyExtraId) {
         </label>
       </div>
     </fieldset>
+    <div>
+      <BaseButton variant="secondary" @click="convert">Перейти на почасовую съёмку</BaseButton>
+    </div>
   </div>
 </template>

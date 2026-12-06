@@ -12,15 +12,8 @@ import { photobookGuideDetails, photobookGuideOrder, type PhotobookGuideOptions 
 import { graduationOrderDetails, type GraduationOrder } from '#shared/graduationPhotobook'
 import { boothCustomization } from '~/config/booth'
 import { eventTypeLabels, eventTypes, type EventType } from '~/config/order'
-import {
-  photographyExtras,
-  photographyMainFormats,
-  photographyMoreFormats,
-  photographyPackages,
-  type PhotographyExtraId,
-  type PhotographyFormatId,
-  type PhotographyPackageId,
-} from '~/config/photography'
+import { describePhotography, photographyTextDetails, readPhotographyConfig, type PhotographyConfig } from '#shared/photography'
+import { photographyDirections as photographyCatalog } from '#shared/photographyCatalog'
 import {
   findConcept,
   findOption,
@@ -82,44 +75,19 @@ export function boothItem(config: BoothConfig): CartItemInput {
 
 /* ---------- Photography (one position) ---------- */
 
-export interface PhotographyConfig {
-  package: PhotographyPackageId | null
-  extras: PhotographyExtraId[]
-  direction: PhotographyFormatId | null
-}
+export { emptyPhotographyConfig, readPhotographyConfig, type PhotographyConfig } from '#shared/photography'
 
-export const emptyPhotographyConfig = (): PhotographyConfig => ({ package: null, extras: [], direction: null })
+export const photographyDirections = photographyCatalog.map(({ id, legacyTitle, legacyLabel }) => ({ id, title: legacyTitle, label: legacyLabel }))
 
-export const photographyDirections = [...photographyMainFormats, ...photographyMoreFormats]
-export const availablePhotographyExtras = photographyExtras.filter((e) => e.available)
-
-export function readPhotographyConfig(config: Record<string, unknown>): PhotographyConfig {
-  const pkg = photographyPackages.find((p) => p.id === config.package)?.id ?? null
-  const direction = photographyDirections.find((d) => d.id === config.direction)?.id ?? null
-  const extras = availablePhotographyExtras.map((e) => e.id).filter((id) => strings(config.extras).includes(id))
-  return { package: pkg, extras, direction }
-}
-
-export function photographyItem(config: PhotographyConfig): CartItemInput {
-  const pkg = photographyPackages.find((p) => p.id === config.package)
-  const direction = photographyDirections.find((d) => d.id === config.direction)
-  const extras = availablePhotographyExtras.filter((e) => config.extras.includes(e.id))
-  // Known price only when the package and every chosen add-on have a fixed price.
-  const prices = [pkg?.price ?? null, ...extras.map((e) => e.price)]
-  const known = pkg && pkg.price !== null ? prices.reduce<number>((sum, p) => sum + (p ?? 0), 0) : null
+export function photographyItem(draft: PhotographyConfig): CartItemInput {
+  const config = readPhotographyConfig({ ...draft })
+  const position = describePhotography(config)
   return {
+    ...position,
     key: 'photography',
     service: 'photography',
-    title: 'Фотосъёмка',
-    subtitle: direction ? `${direction.title} · ${direction.label.toLowerCase()}` : 'Направление обсудим',
-    details: [
-      pkg ? `Пакет ${pkg.name} — ${pkg.title}` : 'Пакет подберём вместе',
-      ...extras.map((e) => e.title),
-    ],
-    price: known,
-    pricePartial: known !== null && extras.some((e) => e.price === null),
-    quantity: 1,
-    config: { package: pkg?.id ?? null, extras: extras.map((e) => e.id), direction: direction?.id ?? null },
+    details: [...position.details, ...photographyTextDetails(config)],
+    config: { ...config },
     href: '/services/photography#pricing',
   }
 }

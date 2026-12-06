@@ -14,14 +14,22 @@ const props = withDefaults(defineProps<{
   intensity?: number
   amplitude?: number
   period?: number
-}>(), { intensity: 0.84, amplitude: 55, period: 28 })
+  palette?: {
+    colors: readonly [string, string, string]
+    still: 'warm' | 'lavender'
+  }
+}>(), { intensity: 0.84, amplitude: 55, period: 28, palette: undefined })
 
+const still = computed(() => {
+  const warm = props.palette ? props.palette.still === 'warm' : props.variant === 2
+  return warm ? '/images/shared/art/warm-light-wave.webp' : '/images/shared/art/lavender-veil.webp'
+})
 const id = `living-wave-${useId()}`
 const decoration = useTemplateRef('decoration')
 const artwork = useTemplateRef('artwork')
 const featherOpacity = [.22, .19, .17, .13, .1, .09, .065]
 const layers = computed(() => {
-  const { colors } = palettes[props.variant]
+  const { colors } = props.palette ?? palettes[props.variant]
   return colors.map((color, index) => ({
     id: `${id}-${index}`,
     color,
@@ -107,7 +115,7 @@ onBeforeUnmount(() => unregister?.())
     <div ref="decoration" class="living-wave__decoration">
       <img
         class="living-wave__still"
-        :src="variant === 2 ? '/images/shared/art/warm-light-wave.webp' : '/images/shared/art/lavender-veil.webp'"
+        :src="still"
         width="1536" height="1024" alt="" loading="lazy" decoding="async"
       >
       <svg ref="artwork" class="living-wave__artwork" viewBox="0 0 1200 340" preserveAspectRatio="none">

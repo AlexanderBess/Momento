@@ -86,9 +86,12 @@ export function useSelection() {
   }
 
   /** «Отправить заявку»: the request form always covers the whole selection. */
-  async function submitWith(item: CartItemInput): Promise<SelectionOutcome> {
+  async function submitWith(item: CartItemInput, beforeNavigation?: () => void | Promise<void>): Promise<SelectionOutcome> {
     const outcome = await put(item)
-    if (outcome !== 'cancelled') await goToCheckout()
+    if (outcome !== 'cancelled') {
+      if (beforeNavigation) await beforeNavigation()
+      await goToCheckout()
+    }
     return outcome
   }
 

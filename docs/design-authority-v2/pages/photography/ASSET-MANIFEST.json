@@ -1,0 +1,200 @@
+{
+  "baselineTree": "c609dc4b44dbe65d0d4eba64a5bd012c7efc5bd8",
+  "assets": [
+    {
+      "id": "PH-HERO-01",
+      "path": "public/images/pages/photography/hero/family-story.webp",
+      "url": "/images/pages/photography/hero/family-story.webp",
+      "kind": "ai-illustration",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 204062,
+      "alpha": false,
+      "sha256": "6f1731d40e2990ad2132da13e87098dab3f10c44f43588e57c74f42e96ff9d17"
+    },
+    {
+      "id": "PH-HERO-02",
+      "path": "public/images/pages/photography/hero/love-story.webp",
+      "url": "/images/pages/photography/hero/love-story.webp",
+      "kind": "real",
+      "width": 1323,
+      "height": 2048,
+      "bytes": 151782,
+      "alpha": false,
+      "sha256": "f6ee23bf2829ab1f637c9e49e10bdb58aa3891d5add97d45ba4e841a6e917cfc"
+    },
+    {
+      "id": "PH-HERO-03",
+      "path": "public/images/pages/photography/hero/personal-story.webp",
+      "url": "/images/pages/photography/hero/personal-story.webp",
+      "kind": "real",
+      "width": 1152,
+      "height": 2048,
+      "bytes": 58698,
+      "alpha": false,
+      "sha256": "7aa2cb910ce74ed18bf983fbb4a14f870371bd81d978123dbebcc0765339969c"
+    },
+    {
+      "id": "PH-STORY-01",
+      "path": "public/images/pages/photography/stories/individual.webp",
+      "url": "/images/pages/photography/stories/individual.webp",
+      "kind": "real",
+      "width": 1152,
+      "height": 2048,
+      "bytes": 270062,
+      "alpha": false,
+      "sha256": "b595da34fd4b7f56cc8fb50babb163b74574c539310d374488d035fa4a36ee0a"
+    },
+    {
+      "id": "PH-STORY-02",
+      "path": "public/images/pages/photography/stories/love-story.webp",
+      "url": "/images/pages/photography/stories/love-story.webp",
+      "kind": "real",
+      "width": 2048,
+      "height": 1365,
+      "bytes": 58146,
+      "alpha": false,
+      "sha256": "e72ed640b353629279ce3761ba8b17af7d786b97f57dd1e316a8478e8d9d3945"
+    },
+    {
+      "id": "PH-STORY-03",
+      "path": "public/images/pages/photography/stories/family.webp",
+      "url": "/images/pages/photography/stories/family.webp",
+      "kind": "real",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 42334,
+      "alpha": false,
+      "sha256": "27a3c28bca1c9232e97505cb3e94fed5e8591f24cf87e80f552e12287f5e8dc6"
+    },
+    {
+      "id": "PH-STORY-04",
+      "path": "public/images/pages/photography/stories/events.webp",
+      "url": "/images/pages/photography/stories/events.webp",
+      "kind": "ai-illustration",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 87254,
+      "alpha": false,
+      "sha256": "8690b31c3440fad961ddb42dfc2959779fc50f774f5ac1d931c21f908351e3c2"
+    },
+    {
+      "id": "PH-STORY-05",
+      "path": "public/images/pages/photography/stories/personal-brand.webp",
+      "url": "/images/pages/photography/stories/personal-brand.webp",
+      "kind": "real-lifestyle-not-commercial-order",
+      "width": 1365,
+      "height": 2048,
+      "bytes": 254322,
+      "alpha": false,
+      "sha256": "2ffeac237509f5da62d43825917c86340cb58c3edb07111982e8c753b3a1b700"
+    },
+    {
+      "id": "PH-BEHIND-01",
+      "path": "public/images/pages/photography/behind/photographer.webp",
+      "url": "/images/pages/photography/behind/photographer.webp",
+      "kind": "real-photographer",
+      "width": 1365,
+      "height": 2048,
+      "bytes": 142286,
+      "alpha": false,
+      "sha256": "891e924f22d1a7e5c6357a81a8268865de2aa401b15ec4c5a0a068ae1420043e"
+    },
+    {
+      "id": "PH-BEYOND-04",
+      "path": "public/images/pages/photography/beyond/memory-silk.webp",
+      "url": "/images/pages/photography/beyond/memory-silk.webp",
+      "kind": "ai-decor",
+      "width": 1942,
+      "height": 809,
+      "bytes": 137318,
+      "alpha": true,
+      "sha256": "ed00a386438f9cdd0802edc2a6e0b5435eec5307fc44898f3c2b8b61db57e600"
+    },
+    {
+      "id": "PH-STORY-06",
+      "path": "public/images/pages/home/sections/graduation-memories.webp",
+      "url": "/images/pages/home/sections/graduation-memories.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 263346,
+      "alphaFlag": true,
+      "kind": "existing",
+      "optional": false
+    },
+    {
+      "id": "PH-BEYOND-01",
+      "path": "public/images/photobooks/hero/open-book.webp",
+      "url": "/images/photobooks/hero/open-book.webp",
+      "width": 1178,
+      "height": 473,
+      "bytes": 67990,
+      "alphaFlag": true,
+      "kind": "existing",
+      "optional": false
+    },
+    {
+      "id": "PH-BEYOND-02",
+      "path": "public/images/shared/services/printing.webp",
+      "url": "/images/shared/services/printing.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 369564,
+      "alphaFlag": true,
+      "kind": "existing",
+      "optional": false
+    },
+    {
+      "id": "SHARED-ART-01",
+      "path": "public/images/shared/art/warm-light-wave.webp",
+      "url": "/images/shared/art/warm-light-wave.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 153542,
+      "alphaFlag": true,
+      "kind": "existing",
+      "optional": false
+    },
+    {
+      "id": "SHARED-ART-02",
+      "path": "public/images/shared/art/lavender-veil.webp",
+      "url": "/images/shared/art/lavender-veil.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 212252,
+      "alphaFlag": true,
+      "kind": "existing",
+      "optional": false
+    },
+    {
+      "id": "PH-BEYOND-03",
+      "path": "public/images/photobooks/hero/closed-sand.webp",
+      "url": "/images/photobooks/hero/closed-sand.webp",
+      "width": 481,
+      "height": 537,
+      "bytes": 78488,
+      "alphaFlag": true,
+      "kind": "existing",
+      "optional": true
+    },
+    {
+      "id": "SHARED-DECOR",
+      "path": "public/images/shared/decor/signature-ribbon.webp",
+      "url": "/images/shared/decor/signature-ribbon.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 156282,
+      "alphaFlag": true,
+      "kind": "existing",
+      "optional": true
+    }
+  ],
+  "deferred": [
+    "PH-BEHIND-02"
+  ],
+  "notes": [
+    "New assets already present in branch tree; checksums are from local checkpoint ZIP, not freshly downloaded remote bytes.",
+    "No re-encoding or generated assets.",
+    "All existing alpha flags from prior checkpoint; full compositing pending."
+  ]
+}

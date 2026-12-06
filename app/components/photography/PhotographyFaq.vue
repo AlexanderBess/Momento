@@ -3,16 +3,12 @@ import { photographyFaq } from '~/config/photography'
 </script>
 
 <template>
-  <section id="faq" class="bg-surface pt-[clamp(4rem,2.5rem+6vw,8rem)] pb-14 md:pb-20" aria-labelledby="photo-faq-title">
-    <div class="container-page grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-      <SectionHeading
-        v-reveal
-        title="Частые вопросы"
-        heading-id="photo-faq-title"
-        class="lg:sticky lg:top-[calc(var(--header-height)+2rem)] lg:self-start"
-      />
-
-      <FaqAccordion v-reveal="100" :items="photographyFaq" />
+  <section class="ph-container ph-section ph-faq" aria-labelledby="photography-faq-title">
+    <div>
+      <p class="ph-eyebrow">Перед нашей встречей <BrandMark aria-hidden="true" /></p>
+      <h2 id="photography-faq-title">О том, что <em>важно знать.</em></h2>
+      <p>Чтобы перед нашей встречей оставалось больше приятного предвкушения и меньше вопросов.</p>
     </div>
+    <FaqAccordion :items="photographyFaq" exclusive />
   </section>
 </template>

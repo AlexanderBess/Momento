@@ -1,6 +1,7 @@
 # Decision Log
 | ID | Статус | Решение |
 |---|---|---|
+| DA2-P01 | APPROVED DESIGN | 2026-12-06. The [Photography package](../design-authority-v2/pages/photography/START-HERE.md) governs the page and booking experience. Section Continuity is a global design principle for new service-page work, applied here without retroactive redesign. Technical defaults and implemented visual acceptance are pending owner review. |
 | DA2-05/06 | APPROVED FOR IMPLEMENTATION | 2026-12-04. The [v2 homepage package](../design-authority-v2/pages/home/START-HERE.md) governs homepage composition, seamless section transitions, shared shell and separate consultation flow. Availability, pricing, order handling and release gates remain in force. Visual acceptance of the implemented page is pending owner review. |
 | DA-01 | APPROVED | The Art of Stories, Emotional Editorial, Artifact Uprising основной референс, умеренный Beyond the Frame, существующая звёздочка, выборочный редизайн, коммерческий UX. |
 | DA-02/03 | APPROVED | Одноуровневый sticky Header без изменения высоты, визуальные карточки, Noto Serif Display + Manrope, русский интерфейс, лёгкий motion. |

@@ -3,23 +3,16 @@ import { photographer } from '~/config/photography'
 </script>
 
 <template>
-  <section class="section-y bg-service-bg" aria-labelledby="photographer-title">
-    <div class="container-page grid items-center gap-10 md:grid-cols-12 md:gap-8">
-      <div v-if="photographer.photo.src" class="md:col-span-5 lg:col-span-4 lg:col-start-2">
-        <ClipReveal class="mx-auto w-full max-w-[24rem] md:max-w-none">
-          <PhotoFrame :image="photographer.photo" ratio="4 / 5" sizes="420px md:360px" />
-        </ClipReveal>
-      </div>
-
-      <div :class="photographer.photo.src ? 'md:col-span-7 lg:col-span-6 lg:col-start-7' : 'md:col-span-9 lg:col-span-8 lg:col-start-3'">
-        <SectionHeading :title="photographer.name ?? photographer.role" heading-id="photographer-title" />
-        <p class="mt-6 font-display text-h3 italic">
-          {{ photographer.approach }}
-        </p>
-        <p class="mt-5 max-w-lg text-muted">
-          {{ photographer.collaboration }}
-        </p>
-      </div>
+  <section class="ph-container ph-section ph-behind" aria-labelledby="photographer-title">
+    <div class="ph-behind__heading">
+      <p class="ph-eyebrow">За кадром <BrandMark aria-hidden="true" /></p>
+      <h2 id="photographer-title">По ту сторону <em>кадра.</em></h2>
+    </div>
+    <PhotographyFrame class="ph-behind__portrait" :image="photographer.photo" :position="photographer.position" ratio="fill" sizes="390px md:480px lg:600px" />
+    <div v-reveal="{ distance: 8 }" class="ph-behind__copy">
+      <p>Я {{ photographer.name }}, фотограф MOMENTO. {{ photographer.approach }}</p>
+      <p>{{ photographer.collaboration }}</p>
+      <p class="ph-signature">— {{ photographer.name }}, MOMENTO</p>
     </div>
   </section>
 </template>

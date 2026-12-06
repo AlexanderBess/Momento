@@ -16,19 +16,21 @@ const props = withDefaults(
     ratio?: string
     sizes?: string
     priority?: boolean
+    eager?: boolean
+    position?: string
     /** Small index in the viewfinder corner, e.g. "01". */
     index?: string
     tone?: 'sand' | 'ivory' | 'dark'
     zoomOnHover?: boolean
   }>(),
-  { ratio: undefined, sizes: '640px', priority: false, index: undefined, tone: 'sand', zoomOnHover: false },
+  { ratio: undefined, sizes: '640px', priority: false, position: undefined, index: undefined, tone: 'sand', zoomOnHover: false },
 )
 
-const aspectRatio = computed(() => props.ratio ?? `${props.image.width} / ${props.image.height}`)
+const aspectRatio = computed(() => props.ratio === 'fill' ? undefined : props.ratio ?? `${props.image.width} / ${props.image.height}`)
 </script>
 
 <template>
-  <div class="photo-frame relative overflow-hidden" :class="`tone-${tone}`" :style="{ aspectRatio }">
+  <div class="photo-frame relative overflow-hidden" :class="[`tone-${tone}`, ratio === 'fill' && 'size-full']" :style="{ aspectRatio }">
     <NuxtImg
       v-if="image.src"
       :src="image.src"
@@ -36,11 +38,12 @@ const aspectRatio = computed(() => props.ratio ?? `${props.image.width} / ${prop
       :width="image.width"
       :height="image.height"
       :sizes="sizes"
-      :loading="priority ? 'eager' : 'lazy'"
+      :loading="priority || eager ? 'eager' : 'lazy'"
       :fetchpriority="priority ? 'high' : 'auto'"
       :preload="priority ? { fetchPriority: 'high' } : false"
       decoding="async"
       class="size-full object-cover"
+      :style="{ objectPosition: position }"
       :class="
         zoomOnHover &&
         'transition-transform duration-[900ms] ease-enter will-change-transform group-hover:scale-[1.035]'

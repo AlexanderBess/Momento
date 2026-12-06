@@ -6,12 +6,13 @@ import { Plus } from '@lucide/vue'
  * and answers are in the HTML for search engines. Several answers can be open at once.
  * Smooth height is a progressive enhancement (::details-content + interpolate-size).
  */
-defineProps<{ items: readonly { question: string; answer: string }[] }>()
+defineProps<{ items: readonly { question: string; answer: string }[]; exclusive?: boolean }>()
+const uid = useId()
 </script>
 
 <template>
   <div class="border-t border-border">
-    <details v-for="item in items" :key="item.question" class="faq-item group border-b border-border">
+    <details v-for="item in items" :key="item.question" :name="exclusive ? uid : undefined" class="faq-item group border-b border-border">
       <summary
         class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-[1.0625rem] font-semibold transition-colors duration-(--motion-fast) hover:text-accent [&::-webkit-details-marker]:hidden"
       >
